@@ -73,7 +73,7 @@ rather than returning the travel ceiling as though it were a mechanical limit.
 command. It never sleeps and never touches hardware, so the host suite runs it
 against a modelled servo and the coprocessor will run it against a real one
 with no difference between the two. The model is in the same directory and
-declares itself the way [the telemetry simulator](../README.md) does: nothing
+declares itself the way [the telemetry simulator](../README) does: nothing
 it produces is used to decide anything on real hardware.
 
 The default search covers 600 µs of travel in 10 µs steps at 200 ms a step,
@@ -149,7 +149,7 @@ one.
 
 The coprocessor's PWM, and current sensing on the outputs — per output for the
 limit search, and one across the pair for the synchroniser. Neither exists yet;
-see [the record](../README.md) for where those sit in the order of work.
+see [the record](../README) for where those sit in the order of work.
 
 Both searches are written as state machines fed measurements and returning
 commands, so what is missing is only the hardware underneath them: the same

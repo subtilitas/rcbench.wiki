@@ -35,7 +35,7 @@ with the paragraph above them, and the paragraph is the part worth keeping.
 
 The heartbeat comes from the render loop, so the render loop sets the rate. That
 loop runs at 39 Hz with nothing changing on screen and **19.5 Hz on the frames a
-telemetry sample lands** — see [Performance](Performance.md) for why 19.5 is the
+telemetry sample lands** — see [Performance](Performance) for why 19.5 is the
 design point rather than a shortfall. The fastest honest edge rate is therefore
 about 39 Hz, not 100, and the slowest interval between two edges is about 52 ms.
 A 50 ms monostable would drop the outputs on every second frame of a bench under
@@ -104,7 +104,7 @@ the wire to send.
 one edge per 4 ms and its ceiling anything slower than one per 150 ms, which is
 the render loop's range and not the link's. A 20 Hz telemetry schedule sits at
 the very bottom of that, so the poll rate would become safety-critical — and
-[the link](Link.md) has no spare wire to burn at 128 kbaud.
+[the link](Link) has no spare wire to burn at 128 kbaud.
 
 **It collapses the redundancy.** Three independent mechanisms become two,
 sharing one transceiver as a common failure point.

@@ -13,7 +13,7 @@ the *body* of a screen, and is why the band is only 48 px.
 What overturned the rest of it: **more than one screen can now arm something.**
 STOP has to be in the same place everywhere, and a band is horizontal — the
 cheap direction on a panel whose frame rate is bandwidth-bound, see
-[Performance](Performance.md).
+[Performance](Performance).
 
 ![The feature menu](img/overview.png)
 
@@ -180,7 +180,7 @@ are a 256-byte XTEA block whose key exists only inside a closed binary, so the
 bench can connect to one of these ESCs, identify it and read the block without
 being able to name a single value in it. Direction, 3D mode, beacon and
 telemetry still work, because those are DShot special commands rather than
-parameters. [The whole reasoning](BLHeli32.md).
+parameters. [The whole reasoning](BLHeli32).
 
 Stepping back up drops the connection. The device that answered a bootloader is
 not the one that will answer a CLI, and leaving the old identity above a new

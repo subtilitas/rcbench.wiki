@@ -32,7 +32,7 @@ interval early with the outputs live.
 
 **The coprocessor protects hardware without asking** — overcurrent,
 over-temperature, stall timeout, lost link — and reports what it did at the next
-poll. It never waits for permission to fail safe. See [Safety](Safety.md).
+poll. It never waits for permission to fail safe. See [Safety](Safety).
 
 ## The wire
 
@@ -51,7 +51,7 @@ what that change bought and what it cost.
 direction line. Everything downstream of that goes with it: the RC one-shot,
 `LINK_TURNAROUND_US`, the ~125 kbaud floor, Q1's unmeasured threshold, and the
 transceiver's 5 V power-up hazard. Three of the six faults the
-[bring-up procedure](Bringup.md) was written to tell apart stop being possible
+[bring-up procedure](Bringup) was written to tell apart stop being possible
 rather than becoming easier to diagnose. The controller also brings a 15-bit
 CRC, an acknowledge slot, automatic retransmission and bus-off confinement,
 none of which had to be written.

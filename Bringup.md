@@ -40,7 +40,7 @@ idf.py -DRCBENCH_CAN_SELFTEST=1 build flash
 
 **Watch the UART socket, not the USB one.** GPIO19 and GPIO20 carry both the
 native USB and the CAN transceiver, and the multiplexer has to choose — see
-[the link](Link.md). The console is on UART0 with USB-Serial-JTAG as a
+[the link](Link). The console is on UART0 with USB-Serial-JTAG as a
 secondary precisely so this session has somewhere to talk.
 
 It runs for five seconds at boot and prints:
@@ -108,4 +108,4 @@ Also worth noting is what the *heartbeat* did while all this was happening. Its
 monostable is not fitted, so the edges reach a header pin and a scope and
 nothing else — but this is a session where both boards are powered at once, and
 it is the cheapest opportunity to confirm the line is edging at the rate
-[safety](Safety.md) says it should.
+[safety](Safety) says it should.

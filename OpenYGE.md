@@ -29,7 +29,7 @@ received bytes as it just sent — so the connection is a **single wire** with T
 and RX commoned.
 
 **This needs a UART of its own.** rcbench's panel link is
-[CAN](Link.md) and carries nothing else; OpenYGE is an asynchronous byte
+[CAN](Link) and carries nothing else; OpenYGE is an asynchronous byte
 stream at 115200 and cannot share it. (When the panel link was RS485 there was
 a second reason — its auto-direction circuit had a baud *floor* near 125 kbaud,
 which 115200 sits under — but that transceiver is gone.) So: a dedicated
@@ -378,7 +378,7 @@ One difference that is not a defect: that code resynchronises by discarding its
 buffer a byte at a time. **rcbench's decoder already scans every sync candidate
 and prefers the earliest complete frame**, recovering a good frame that arrives
 behind noise containing a plausible sync — a case the byte-at-a-time approach
-drops. See [the link](Link.md); reuse that shape.
+drops. See [the link](Link); reuse that shape.
 
 ---
 
@@ -411,10 +411,10 @@ Each converts an inference into a fact.
 microseconds and a timeout that must fire whether or not bytes arrive — the
 panel has no business near it. The panel sees the result as a `bench_state`
 through the existing page protocol; **no OpenYGE frame crosses the panel
-link**, which is the rule [the two-processor split](Link.md) rests on. Nor does
+link**, which is the rule [the two-processor split](Link) rests on. Nor does
 it change the safety arrangement: a throttle command still travels as a
 register write behind the heartbeat and the coprocessor's failsafe
-([safety](Safety.md)).
+([safety](Safety)).
 
 **What it changes.** This is step 3 — *make the numbers real* — arriving
 without the sensor step 3 assumed. A YGE ESC reports voltage, current,

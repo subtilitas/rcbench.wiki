@@ -45,7 +45,7 @@ something says which decision is missing instead of hiding the feature.
 **Protocols are the long pole, not the UI.** SBUS, BLHeli and AM32 serial,
 DShot telemetry: most of the remaining work is talking to other people's
 firmware correctly. Which is why the parts that *can* be pinned down in pure C
-— the rasteriser, the parsing, the settings model, [the link](Link.md) — are,
+— the rasteriser, the parsing, the settings model, [the link](Link) — are,
 and are tested to the last few percent on a laptop. When the protocol work
 starts, the ground under it should not move.
 

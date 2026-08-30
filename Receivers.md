@@ -90,5 +90,5 @@ once: **frame on something better than a magic byte** where the protocol gives
 you one, and **decode the failsafe flag before the channels**, because a
 protocol that can lie convincingly will.
 
-The licensing constraint in [the record](../README.md) applies to every one of
+The licensing constraint in [the record](../README) applies to every one of
 them: written from the specification, not from somebody's line.
