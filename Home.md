@@ -2,40 +2,38 @@
 
 <sub>**English** · [Deutsch](Home-de)</sub>
 
-<sub>These pages are generated from `docs/` in the repository and are
-overwritten on every push to `main` — edit the files, not the wiki.</sub>
+<sub>These pages are generated from `docs/` in the repository and overwritten
+on every push to `main`. Edit the files, not the wiki.</sub>
 
-A **motor, ESC and servo test bench** in two halves: an ESP32-S3 touch panel
-that decides, draws and stores, and an RP2350 coprocessor that measures,
-drives and talks to everything with a deadline.
+rcbench is a motor, ESC (electronic speed controller) and servo test bench
+built from two processors: an ESP32-S3 touch panel (user interface, settings,
+SD card) and an RP2350 coprocessor (measurement, outputs, and every protocol
+with timing requirements). The two are connected over CAN (Controller Area
+Network) at 1 Mbit/s.
 
-## Start here
+## Using the bench
 
-| If you want to | Read |
+| Task | Page |
 | --- | --- |
-| Know what the bench can do today, and what each thing still needs | [What this is for](Manifest) |
+| Feature list and the state of each feature | [What this is for](Manifest) |
 | Build and flash both boards | [Building](Building) |
-| Wire the two boards together, and prove the wire | [Bringing up the link](Bringup) |
+| Wire the two boards and verify the bus | [Bringing up the link](Bringup) |
 | Operate the screens | [Screens](Screens) |
 | Balance a propeller or a ducted fan | [Balancing](Balance) |
-| Find a servo's real endpoint, or match two servos on one surface | [Servo procedures](Servo) |
-| Connect a receiver and see what it really sends | [Receiver buses](Receivers) |
-| Understand how the bench stops, and what you must wire for it | [Safety](Safety) |
-| Program a BLHeli_32 ESC | [BLHeli_32 parameters](BLHeli32) — identify and drive yes, parameters no |
+| Measure a servo's installed limit, or synchronise two servos | [Servo procedures](Servo) |
+| Connect a receiver and inspect its output | [Receiver buses](Receivers) |
+| Stop mechanisms and the external circuit they require | [Safety](Safety) |
+| BLHeli_32 ESCs: what is and is not supported | [BLHeli_32 parameters](BLHeli32) |
 
 ## Reference
 
-For working on the firmware rather than using the bench:
-
-| | |
+| Page | Content |
 | --- | --- |
-| [The link](Link) | The CAN link between the boards: wiring first, then the protocol |
-| [The OpenYGE protocol](OpenYGE) | ESC telemetry and parameters, specified from the wire up |
-| [Performance](Performance) | Why drawing code is budgeted in cache-line fills |
+| [The link](Link) | CAN wiring, failure behaviour, the page protocol |
+| [The OpenYGE protocol](OpenYGE) | ESC telemetry and parameter protocol specification |
+| [Performance](Performance) | Rendering budget in cache-line fills |
 
-These pages tell you how to use and connect what exists. The repository's
-[STATUS.md](https://github.com/subtilitas/rcbench/blob/main/STATUS.md) is the
-running record — design decisions, their reasons, and what is still unsettled
-live there.
+The state of the project, the open items and the settled decisions are recorded
+in [STATUS.md](https://github.com/subtilitas/rcbench/blob/main/STATUS.md).
 
-Every page is also in German — the switch is at the top of each one.
+Every page has a German version; the switch is at the top of each page.
