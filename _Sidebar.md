@@ -17,6 +17,7 @@ Using the bench
 Reference
 
 - [The link](Link)
+- [DShot and the output drivers](DShot)
 - [The OpenYGE protocol](OpenYGE)
 - [Performance](Performance)
 
@@ -37,5 +38,6 @@ Den Prüfstand benutzen
 Referenz
 
 - [Der Link](Link-de)
+- [DShot und die Output-Treiber](DShot-de)
 - [Das OpenYGE-Protokoll](OpenYGE-de)
 - [Performance](Performance-de)
