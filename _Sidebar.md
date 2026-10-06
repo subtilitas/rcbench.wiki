@@ -20,6 +20,7 @@ Reference
 - [The link](Link)
 - [DShot and the output drivers](DShot)
 - [The OpenYGE protocol](OpenYGE)
+- [ESC programming profiles](EscProfiles)
 - [Performance](Performance)
 
 _Deutsch_
@@ -42,4 +43,5 @@ Referenz
 - [Der Link](Link-de)
 - [DShot und die Output-Treiber](DShot-de)
 - [Das OpenYGE-Protokoll](OpenYGE-de)
+- [ESC-Programmierprofile](EscProfiles-de)
 - [Performance](Performance-de)
