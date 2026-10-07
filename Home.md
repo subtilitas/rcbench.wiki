@@ -16,6 +16,7 @@ Network) at 1 Mbit/s.
 | Task | Page |
 | --- | --- |
 | Feature list and the state of each feature | [What this is for](Manifest) |
+| Buy the parts of the beta bench, wire and flash them | [Build guide, PDF](https://github.com/subtilitas/rcbench/releases/latest/download/rcbench-build-guide-en.pdf) (4 pages, attached to every release) |
 | Build and flash both boards | [Building](Building) |
 | Wire the two boards and verify the bus | [Bringing up the link](Bringup) |
 | Operate the screens | [Screens](Screens) |
