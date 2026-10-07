@@ -23,6 +23,7 @@ Reference
 - [The OpenYGE protocol](OpenYGE)
 - [ESC programming profiles](EscProfiles)
 - [Performance](Performance)
+- [Interface language](Language)
 
 _Deutsch_
 
@@ -47,3 +48,4 @@ Referenz
 - [Das OpenYGE-Protokoll](OpenYGE-de)
 - [ESC-Programmierprofile](EscProfiles-de)
 - [Performance](Performance-de)
+- [Sprache der Oberfläche](Language-de)
