@@ -21,6 +21,7 @@ Network) at 1 Mbit/s.
 | Operate the screens | [Screens](Screens) |
 | Balance a propeller or a ducted fan | [Balancing](Balance) |
 | Measure a servo's installed limit, or synchronise two servos | [Servo procedures](Servo) |
+| Program an ESC through its throttle-stick menu | [Stick programming](StickProgramming) |
 | Connect a receiver and inspect its output | [Receiver buses](Receivers) |
 | Stop mechanisms and the external circuit they require | [Safety](Safety) |
 | BLHeli_32 ESCs: what is and is not supported | [BLHeli_32 parameters](BLHeli32) |
