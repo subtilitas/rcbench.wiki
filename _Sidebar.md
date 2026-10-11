@@ -14,7 +14,7 @@ Using the bench
 - [Stick programming](StickProgramming)
 - [Receiver buses](Receivers)
 - [Safety](Safety)
-- [BLHeli_32 parameters](BLHeli32)
+- [Parameters of ESCs with BLHeli_32 firmware](BLHeli32)
 
 Reference
 
@@ -39,7 +39,7 @@ Den Prüfstand benutzen
 - [Stick-Programmierung](StickProgramming-de)
 - [Empfängerbusse](Receivers-de)
 - [Sicherheit](Safety-de)
-- [BLHeli_32-Parameter](BLHeli32-de)
+- [Parameter von ESCs mit BLHeli_32-Firmware](BLHeli32-de)
 
 Referenz
 
