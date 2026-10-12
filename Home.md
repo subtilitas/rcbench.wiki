@@ -15,7 +15,7 @@ Network) at 1 Mbit/s.
 
 | Task | Page |
 | --- | --- |
-| Feature list and the state of each feature | [What this is for](Manifest) |
+| Feature list | [What this is for](Manifest) |
 | Choose the parts of a bench and wire them | [Bench configurator](https://subtilitas.github.io/rcbench/) (web page: parts list, wiring drawing and pin-to-pin table for the selected setup) |
 | Build and flash both boards | [Building](Building) |
 | Wire the two boards and verify the bus | [Bringing up the link](Bringup) |
