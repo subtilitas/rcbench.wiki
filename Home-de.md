@@ -23,6 +23,7 @@ Zeitanforderungen). Beide sind über CAN (Controller Area Network) mit
 | Die Bildschirme bedienen | [Bildschirme](Screens-de) |
 | Einen Propeller oder Impeller auswuchten | [Auswuchten](Balance-de) |
 | Die eingebaute Endlage eines Servos messen oder zwei Servos abgleichen | [Servoverfahren](Servo-de) |
+| Die Einstellungen eines KST- oder Chaservo-Servos lesen, sichern und ändern | [Servo-Programmierer für KST- und Chaservo-Servos](ServoProgrammer-de) |
 | Einen ESC über sein Gasknüppel-Menü programmieren | [Stick-Programmierung](StickProgramming-de) |
 | Einen Empfänger anschließen und seine Ausgabe prüfen | [Empfängerbusse](Receivers-de) |
 | Stoppmechanismen und die externe Schaltung, die sie brauchen | [Sicherheit](Safety-de) |
