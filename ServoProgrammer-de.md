@@ -14,7 +14,7 @@ KST und Chaservo sind Namen oder Marken ihrer jeweiligen Inhaber. rcbench
 ist unabhängig: es ist mit ihnen nicht verbunden und wird von ihnen weder
 unterstützt noch gesponsert. Die Namen sagen, mit welchen Servos der
 Programmierer arbeitet.
-[Rechtliche Hinweise und Haftungsausschluss](../README-de#rechtliche-hinweise-und-haftungsausschluss)
+[Rechtliche Hinweise und Haftungsausschluss](https://github.com/subtilitas/rcbench/blob/main/README-de.md#rechtliche-hinweise-und-haftungsausschluss)
 enthält den Hinweis des Projekts.
 
 Registerlayout und Timing stammen von 1 Tool Card #2, der

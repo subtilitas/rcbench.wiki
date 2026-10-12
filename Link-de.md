@@ -680,7 +680,7 @@ ist. Kein Puls eines Ports ist an Hardware gemessen.
 Die Servo-Programmier-Page (`KST`, 0x32) ist neu in 4.12 und nennt seit 4.13
 einen Programmierport. Die
 Page fährt das Programmierprotokoll aus
-[`protocols/kst`](../protocols/kst/README) für KST- und Chaservo-Servos,
+[`protocols/kst`](https://github.com/subtilitas/rcbench/blob/main/protocols/kst/README.md) für KST- und Chaservo-Servos,
 die ein Protokoll und einen Registersatz teilen, auf einem Port von
 [PROG](#die-programmierports) zur Zeit. Ein Port gibt PWM-Pulse aus oder
 fährt das Programmierprotokoll, nie beides. Ob ein KST- oder Chaservo-Servo

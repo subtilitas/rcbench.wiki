@@ -620,7 +620,7 @@ hardware.
 The servo programming page (`KST`, 0x32) is new in 4.12 and names a
 programming port since 4.13. The page
 runs the programming protocol of
-[`protocols/kst`](../protocols/kst/README) for KST and Chaservo servos,
+[`protocols/kst`](https://github.com/subtilitas/rcbench/blob/main/protocols/kst/README.md) for KST and Chaservo servos,
 which share one protocol and one register set, on one port of
 [PROG](#the-programming-ports) at a time. A port renders PWM pulses or runs
 the programming protocol, never both. Whether a KST or Chaservo servo in

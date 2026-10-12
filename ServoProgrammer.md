@@ -12,7 +12,7 @@ the top of the right card. **PROGRAM** ends a running automatic test as
 KST and Chaservo are names or trademarks of their respective owners. rcbench
 is independent: it is not affiliated with, endorsed by or sponsored by them.
 The names say which servos the programmer works with.
-[Legal notice and disclaimer](../README#legal-notice-and-disclaimer) holds
+[Legal notice and disclaimer](https://github.com/subtilitas/rcbench/blob/main/README.md#legal-notice-and-disclaimer) holds
 the project's notice.
 
 The register layout and the timing come from 1 Tool Card #2, KST's
