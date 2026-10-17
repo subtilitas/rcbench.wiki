@@ -20,6 +20,7 @@ Using the bench
 Reference
 
 - [The link](Link)
+- [The programming port for KST and Chaservo servos](LinkKST)
 - [DShot and the output drivers](DShot)
 - [The OpenYGE protocol](OpenYGE)
 - [ESC programming profiles](EscProfiles)
@@ -46,6 +47,7 @@ Den Prüfstand benutzen
 Referenz
 
 - [Der Link](Link-de)
+- [Der Programmierport für Servos von KST und Chaservo](LinkKST-de)
 - [DShot und die Output-Treiber](DShot-de)
 - [Das OpenYGE-Protokoll](OpenYGE-de)
 - [ESC-Programmierprofile](EscProfiles-de)
