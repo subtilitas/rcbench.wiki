@@ -112,7 +112,7 @@ anderen einen Frame zurück, was als Flackern erscheint.
 
 **Ein Stencil, das sich nicht bewegt, wird gecacht.** SIMULATION wird auf
 jedem Frame gezeichnet, sobald die Prüfstandswerte `LINK_BN_SIMULATED` tragen,
-also auch bei einem Coprozessor, der mit simulierten Werten antwortet.
+also auch bei einem IOmcu, der mit simulierten Werten antwortet.
 Gedrehter Text scannt seine gedrehte Bounding-Box, von Ecke zu Ecke also die
 ganze Canvas, und rotiert und dividiert je Pixel, um die 3 439 Pixel zu
 schreiben, die das Watermark bedeckt: 0,9 % der Canvas. `ui_watermark` nimmt
@@ -232,9 +232,11 @@ Untergrenze:
 - Aufrufe über einen Funktionszeiger, außer den Aufrufen des Routers in einen
   Bildschirm, die das Werkzeug aus der Tabelle jedes Bildschirms liest, und
   den Callbacks des Link-Ports, den Flash-Callbacks des Zeichnungsspeichers,
-  denen der Startprüfung nach einem Update und den Callbacks des Links des
-  SERVO-Bildschirms in das Panel, denen es nach Namen folgt
-  (`PORT_CALLS`, `FLASH_CALLS`, `BOOT_CALLS`, `SERVO_CALLS`): 221
+  denen der Startprüfung nach einem Update, den Callbacks des Links des
+  SERVO-Bildschirms in das Panel und den Hooks der Programmierer, die
+  SERVO > PROGRAMMIEREN öffnet, denen es nach Namen folgt
+  (`PORT_CALLS`, `FLASH_CALLS`, `BOOT_CALLS`, `SERVO_CALLS`,
+  `PROG_CALLS`): 221
   solche Aufrufe sind von `main_task` aus erreichbar, die meisten in den
   Speicher- und Display-Treibern von ESP-IDF;
 - Aufrufe in das ROM (Read-Only Memory) des ESP32-S3, dessen Frames nicht in
@@ -247,7 +249,7 @@ CI führt das Werkzeug auf dem Build mit ESP-IDF v5.4 mit `--check-doc` aus;
 das schlägt fehl, wenn die Tabelle oben oder die Zahl der Aufrufe über einen
 Zeiger von diesem Build abweicht.
 
-### Der Koprozessor
+### Der IOmcu
 
 `tools/stack_check.py --iomcu` liest das RP2350-Image auf dieselbe Weise.
 Kern 0 führt `main()` auf dem Main-Stack des pico-sdk aus: 4096 Bytes,
@@ -258,7 +260,7 @@ Keiner der beiden Stacks hat eine Schutzzone. Ein Interrupt läuft auf dem
 Stack des Kerns, den er unterbricht; jedem Kern werden deshalb seine tiefste
 Kette und ein Interrupt angerechnet: ein Exception-Frame von 108 Bytes und
 der tiefste Handler, den das Image installiert. CI führt das Werkzeug nach
-dem Koprozessor-Build aus und schlägt fehl, wenn Kette, ein Interrupt und
+dem IOmcu-Build aus und schlägt fehl, wenn Kette, ein Interrupt und
 eine Marge von 256 Bytes den Stack eines Kerns überschreiten.
 
 | Kern | Einstieg | Stack (Bytes) | Tiefste Kette (Bytes) | Ein Interrupt (Bytes) | Reserve unter der Marge (Bytes) |
@@ -409,7 +411,7 @@ Eine Netzwerkschnittstelle, die ESP-IDF nicht belegen kann, hält das Panel
 stattdessen mit einer Assertion in ESP-IDF an, und das Panel startet neu.
 
 Was stattdessen im PSRAM liegt: die nullinitialisierten Daten (.bss) von 17
-Objekten, 163 016 Bytes, benannt in `firmware/panel/main/psram_bss.lf`, und
+Objekten, 163 048 Bytes, benannt in `firmware/panel/main/psram_bss.lf`, und
 über `CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY` nach der Auswahl von
 ESP-IDF selbst die .bss von lwIP (Lightweight IP Stack), net80211, pp und
 wpa_supplicant, 13 742 Bytes.
@@ -417,7 +419,7 @@ wpa_supplicant, 13 742 Bytes.
 | Objekt | Komponente | .bss (Bytes) |
 | --- | --- | ---: |
 | `log_viewer_screen` | ui | 35 400 |
-| `servo_screen` | ui | 29 477 |
+| `servo_screen` | ui | 29 509 |
 | `ui_watermark` | ui | 20 504 |
 | `supply_screen` | ui | 20 412 |
 | `motor_screen` | ui | 19 968 |
