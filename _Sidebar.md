@@ -21,6 +21,8 @@ Reference
 
 - [The link](Link)
 - [The programming port for KST and Chaservo servos](LinkKST)
+- [The programming port for Hitec servos](LinkHitec)
+- [The bench console](BenchConsole)
 - [DShot and the output drivers](DShot)
 - [The OpenYGE protocol](OpenYGE)
 - [ESC programming profiles](EscProfiles)
@@ -48,6 +50,8 @@ Referenz
 
 - [Der Link](Link-de)
 - [Der Programmierport für Servos von KST und Chaservo](LinkKST-de)
+- [Der Programmierport für Servos von Hitec](LinkHitec-de)
+- [Die Prüfstandskonsole](BenchConsole-de)
 - [DShot und die Output-Treiber](DShot-de)
 - [Das OpenYGE-Protokoll](OpenYGE-de)
 - [ESC-Programmierprofile](EscProfiles-de)
