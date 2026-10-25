@@ -6,10 +6,12 @@
 on every push to `main`. Edit the files, not the wiki.</sub>
 
 rcbench is a motor, ESC (electronic speed controller) and servo test bench
-built from two processors: an ESP32-S3 touch panel (user interface, settings,
-SD card) and an RP2350 IOmcu (IO microcontroller: measurement, outputs,
+built from two processors: an ESP32-P4 touch panel, the Waveshare ESP32-P4 7B
+(user interface on a 1024x600 MIPI DSI (Mobile Industry Processor Interface,
+Display Serial Interface) display, settings, SD card, Wi-Fi through its
+ESP32-C6), and an RP2350 IOmcu (IO microcontroller: measurement, outputs,
 and every protocol with timing requirements). The two are connected over CAN (Controller Area
-Network) at 1 Mbit/s.
+Network) at 1Mbit/s.
 
 ## Using the bench
 
@@ -19,6 +21,7 @@ Network) at 1 Mbit/s.
 | Choose the parts of a bench and wire them | [Bench configurator](https://subtilitas.github.io/rcbench/) (web page: parts list, list to buy with maker pages and web search links, wiring drawing and pin-to-pin table for the selected setup) |
 | Build and flash both boards | [Building](Building) |
 | Wire the two boards and verify the bus | [Bringing up the link](Bringup) |
+| Flash both boards and run the bench for the first time | [First run on hardware](FirstRun) |
 | Operate the screens | [Screens](Screens) |
 | Balance a propeller or a ducted fan | [Balancing](Balance) |
 | Measure a servo's installed limit, or synchronise two servos | [Servo procedures](Servo) |
@@ -33,8 +36,15 @@ Network) at 1 Mbit/s.
 | Page | Content |
 | --- | --- |
 | [The link](Link) | CAN wiring, failure behaviour, the page protocol |
+| [The programming port for KST and Chaservo servos](LinkKST) | The wire protocol of the programming port for KST and Chaservo servos |
+| [The programming port for Hitec servos](LinkHitec) | The wire protocol of the programming port for Hitec servos |
+| [The INA3221 map and windows](LinkSensors) | The INA3221 current monitors' map and sample windows |
+| [The bench console](BenchConsole) | The IOmcu's command console on its USB serial port, a bench tool |
+| [DShot and the output drivers](DShot) | DShot frames, telemetry and the output drivers |
 | [The OpenYGE protocol](OpenYGE) | ESC telemetry and parameter protocol specification |
+| [ESC programming profiles](EscProfiles) | The profiles for ESC programming |
 | [Performance](Performance) | Rendering budget in cache-line fills |
+| [Interface language](Language) | The interface language and its texts |
 
 The state of the project, the open items and the settled decisions are recorded
 in [STATUS.md](https://github.com/subtilitas/rcbench/blob/main/STATUS.md).

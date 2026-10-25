@@ -7,10 +7,12 @@ auf `main` überschrieben. Die Dateien bearbeiten, nicht das Wiki.</sub>
 
 rcbench ist ein Prüfstand für Motoren, ESCs (Electronic Speed Controller,
 Motorregler) und Servos, aufgebaut aus zwei Prozessoren: einem
-ESP32-S3-Touchpanel (Bedienoberfläche, Einstellungen, SD-Karte) und einem
-RP2350-IOmcu (IO-Mikrocontroller: Messung, Ausgänge und jedes Protokoll mit
+ESP32-P4-Touchpanel, dem Waveshare ESP32-P4 7B (Bedienoberfläche auf einem
+1024x600-Display an MIPI DSI (Mobile Industry Processor Interface, Display
+Serial Interface), Einstellungen, SD-Karte, Wi-Fi über seinen ESP32-C6), und
+einem RP2350-IOmcu (IO-Mikrocontroller: Messung, Ausgänge und jedes Protokoll mit
 Zeitanforderungen). Beide sind über CAN (Controller Area Network) mit
-1 Mbit/s verbunden.
+1Mbit/s verbunden.
 
 ## Den Prüfstand benutzen
 
@@ -20,6 +22,7 @@ Zeitanforderungen). Beide sind über CAN (Controller Area Network) mit
 | Die Teile eines Prüfstands auswählen und verkabeln | [Bench configurator](https://subtilitas.github.io/rcbench/) (Webseite: Teileliste, Einkaufsliste mit Herstellerseiten und Links zur Websuche, Verdrahtungszeichnung und Pin-zu-Pin-Tabelle für den gewählten Aufbau) |
 | Beide Platinen bauen und flashen | [Bauen](Building-de) |
 | Die beiden Platinen verkabeln und den Bus prüfen | [Den Link in Betrieb nehmen](Bringup-de) |
+| Beide Platinen flashen und den Prüfstand zum ersten Mal betreiben | [Erster Lauf auf der Hardware](FirstRun-de) |
 | Die Bildschirme bedienen | [Bildschirme](Screens-de) |
 | Einen Propeller oder Impeller auswuchten | [Auswuchten](Balance-de) |
 | Die eingebaute Endlage eines Servos messen oder zwei Servos abgleichen | [Servoverfahren](Servo-de) |
@@ -34,8 +37,15 @@ Zeitanforderungen). Beide sind über CAN (Controller Area Network) mit
 | Seite | Inhalt |
 | --- | --- |
 | [Der Link](Link-de) | CAN-Verkabelung, Verhalten bei Ausfall, das Page-Protokoll |
+| [Der Programmierport für Servos von KST und Chaservo](LinkKST-de) | Das Drahtprotokoll des Programmierports für Servos von KST und Chaservo |
+| [Der Programmierport für Servos von Hitec](LinkHitec-de) | Das Drahtprotokoll des Programmierports für Servos von Hitec |
+| [Die INA3221-Map und ihre Fenster](LinkSensors-de) | Die Map der INA3221-Strommonitore und ihre Abtastfenster |
+| [Die Prüfstandskonsole](BenchConsole-de) | Die Befehlskonsole des IOmcu an seinem USB-Serial-Port, ein Werkzeug des Prüfstands |
+| [DShot und die Output-Treiber](DShot-de) | DShot-Frames, Telemetrie und die Output-Treiber |
 | [Das OpenYGE-Protokoll](OpenYGE-de) | Spezifikation des ESC-Telemetrie- und Parameterprotokolls |
+| [ESC-Programmierprofile](EscProfiles-de) | Die Profile für die ESC-Programmierung |
 | [Performance](Performance-de) | Zeichenbudget in Cache-Line-Fills |
+| [Sprache der Oberfläche](Language-de) | Die Sprache der Oberfläche und ihre Texte |
 
 Der Stand des Projekts, die offenen Punkte und die getroffenen Entscheidungen
 stehen in
