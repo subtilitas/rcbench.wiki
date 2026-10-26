@@ -26,6 +26,7 @@ Network) at 1Mbit/s.
 | Balance a propeller or a ducted fan | [Balancing](Balance) |
 | Measure a servo's installed limit, or synchronise two servos | [Servo procedures](Servo) |
 | Read, back up and change the settings of a KST or Chaservo servo | [Servo programmer for KST and Chaservo servos](ServoProgrammer) |
+| Read the settings of a Hitec servo | [Servo programmer for Hitec servos](HitecProgrammer) |
 | Program an ESC through its throttle-stick menu | [Stick programming](StickProgramming) |
 | Connect a receiver and inspect its output | [Receiver buses](Receivers) |
 | Stop mechanisms and the external circuit they require | [Safety](Safety) |
