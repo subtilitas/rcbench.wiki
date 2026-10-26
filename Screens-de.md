@@ -1618,8 +1618,10 @@ einem Port steht, PORT 1, PORT 2, PORT 3 oder PORT 4; mit OUTPUTS zeigt er `Zum 
 bleibt er offen: SCHLIESSEN und das Home-Tag öffnen PROGRAMMIERMODUS
 VERLASSEN, und während der Port ins Programmieren oder hinaus wechselt,
 tun sie nichts. Das Verlassen von SERVO lässt den Port, wie er ist; zurück
-auf SERVO ist der Programmierer auf PROGRAMMIEREN wieder offen. ARM ist gesperrt gezeichnet
-und nimmt keinen Druck, ZENTRIEREN, FREIGEBEN und STOP funktionieren, und
+auf SERVO ist der Programmierer auf PROGRAMMIEREN wieder offen. ARM ist gesperrt gezeichnet;
+ein Druck darauf schaltet nichts und zeigt `ARMED gesperrt: Die
+Servoprogrammierung belegt einen Port.` im Alert-Band, auf SERVO wie auf
+MOTOR & ESC. ZENTRIEREN, FREIGEBEN und STOP funktionieren, und
 SOLL-PULSBREITE zeigt `---`: der Tester sendet keinen Puls auf den Port. In PWM
 mit einem antwortenden PD mini nennt die Zeile PORT des Programmierers die
 Spannung und die Stromgrenze, die VERBINDEN stellt, `PORT  5.0V  1000mA`.
@@ -1663,7 +1665,11 @@ denselben Maßen: fünf Reiter (SERVO, BEWEGUNG, WEG, SCHUTZ, INFO) und
 SCHLIESSEN, Zeilen von 48px im Abstand von 56px, Werte von 150px und die
 breiten Werte eines Wertereiters von 260px, Hinweise in der Schrift 10 x 20
 bis 4px über dem Alert-Band, und Halteseiten mit einer Haltetaste von
-300 x 56px und ABBRECHEN von 180 x 56px. Sie liest nur. Die Zeile SERIE
+300 x 56px und ABBRECHEN von 180 x 56px. Sie liest das Servo und schreibt
+die geänderten Werte zurück: ein Tipp auf einen schreibbaren Wert öffnet
+eine Liste mit bis zu 6 Einträgen oder das Tastenfeld, SCHREIBEN INS SERVO
+FREIGEBEN auf SERVO ist der Schreibschalter, und n WERTE SCHREIBEN, 220px
+breit, öffnet die Schreibseite. Die Zeile SERIE
 stellt vor VERBINDEN D-SERIE oder KLASSISCH ein; die Zeile PORT nennt den
 Port, seinen GPIO, die Serie, die Empfangsart und die Versorgung, die
 VERBINDEN einstellt. Solange sie den Port hält, sind ARM, die Sollwerte und
@@ -1678,6 +1684,7 @@ enthält die Zeilen, den Ablauf und die Meldungen.
 ![Die Hitec-Programmierung, der Tester hält den Port](img/de/servo-hitec.png)
 ![Ein D485HW gelesen](img/de/servo-hitec-read.png)
 ![Ein Port, den eine andere Sitzung hält](img/de/servo-hitec-other.png)
+![Die Schreibseite](img/de/servo-hitec-write.png)
 
 ### Einstellungen
 
@@ -2807,29 +2814,31 @@ und unter dem Namen die Art und ein Zustandswort:
 | Zustand | Bedeutung |
 |---|---|
 | FEST | ein Ordner, den der Prüfstand führt: die beiden Log-Ordner, `BENCH/ESC/CONF`, `BENCH/KST/CONF`, `BENCH/HITEC/CONF` und die Ordner auf dem Weg dorthin, darunter `BENCH` und `USER`. Kein UMBENENNEN, VERSCHIEBEN oder LÖSCHEN |
-| GESPERRT | der Vermerk der Servoprogrammierung, `BENCH/KST/CONF/KST.TXT`, und sein `KST.NEW`, solange er geschrieben wird. Nur INFO |
+| GESPERRT | die Vermerke der Servoprogrammierungen, `BENCH/KST/CONF/KST.TXT` und `BENCH/HITEC/CONF/HITEC.TXT`, und ihre `KST.NEW` und `HITEC.NEW`, solange sie geschrieben werden. Nur INFO |
 | WIRD GESCHRIEBEN | eine Datei, die der Logger offen hat. Nur INFO |
 
 Das Fehlerprotokoll nimmt KOPIEREN und LÖSCHEN nur bei bestehender
 Verbindung zur IOmcu an: Ohne Verbindung schreibt das Panel alle 5s
 hinein.
 
-Die Fußzeile, Körper-y 440 bis 492, trägt ÖFFNEN, KOPIEREN, VERSCHIEBEN,
-UMBENENNEN, LÖSCHEN, NEU und INFO, 118 x 52px, und AKTUALISIEREN,
-140 x 52px, 6px auseinander; sie endet 4px über dem Alarmband. Eine
-Taste, die abgelehnt würde, ist gedimmt; ein Tipp darauf nennt den Grund in
-der Meldungszeile, zwei Zeilen in der Schrift 12 x 24 über der Fußzeile.
+Die Fußzeile, Körper-y 440 bis 492, trägt links AKTUALISIEREN,
+140 x 52px, wie auf [Logs](#logs), dann KOPIEREN, VERSCHIEBEN,
+UMBENENNEN, LÖSCHEN, NEU, INFO und ÖFFNEN, 118 x 52px, ÖFFNEN am rechten
+Rand; die Tasten stehen 6px auseinander, und die Fußzeile endet 4px über
+dem Alarmband. Eine Taste, die abgelehnt würde, ist gedimmt; ein Tipp
+darauf nennt den Grund in der Meldungszeile, zwei Zeilen in der Schrift
+12 x 24 über der Fußzeile.
 
 | Taste | Was sie tut |
 |---|---|
-| ÖFFNEN | öffnet einen Ordner; eine CSV-Datei oder ein Bericht in einem der drei Ordner von LOGS (STAMM, USER, BENCH) öffnet auf [Logs](#logs) im Tab dieses Ordners, ein Bericht als Text: die Namen, die LOGS listet (`log_select_lists()`), darunter jede Datei, die die Liste als BERICHT kennzeichnet; eine Datei, die LOGS nicht öffnet, eine über 2GiB weniger 1 Byte, zeigt die Liste von LOGS mit dem Grund; nach einem Kartentausch seit dem Listen öffnet sich nichts, und FILES meldet `Die Karte wurde entnommen oder getauscht. Tippe auf AKTUALISIEREN.` Eine Datei, die der Logger noch schreibt, öffnet sich nicht, ÖFFNEN ist grau und meldet `ATEST012.TXT wird gerade geschrieben.`; eine Datei, die seit dem Listen nicht mehr auf der Karte ist, meldet `LIMIT013.TXT ist nicht auf der Karte. Tippe auf AKTUALISIEREN.` Jede andere Datei: `LOGS öffnet .csv-Dateien und Berichte in STAMM, USER und BENCH.` |
+| AKTUALISIEREN | sieht in den Steckplatz und liest jede Spalte an der Seite neu, die sie zeigt; siehe [AKTUALISIEREN](#aktualisieren) |
 | KOPIEREN | kopiert die gewählte Datei in den Ordner der anderen Spalte. Ordner werden nicht kopiert |
 | VERSCHIEBEN | verschiebt die gewählte Datei oder den gewählten Ordner in den Ordner der anderen Spalte |
 | UMBENENNEN | öffnet die Tastatur mit dem Namen des Eintrags |
 | LÖSCHEN | fragt zuerst. Die CSV-Datei eines Laufs nimmt ihren Bericht mit; ein Ordner wird nur gelöscht, wenn er leer ist |
 | NEU | ORDNER oder TEXTDATEI, dann die Tastatur für den Namen; eine Textdatei wird leer angelegt |
 | INFO | Name, Ordner, Art, Größe oder Einträge, Zeit und Regel des Eintrags |
-| AKTUALISIEREN | sieht in den Steckplatz und liest beide Spalten ab ihrer ersten Seite |
+| ÖFFNEN | öffnet einen Ordner; eine CSV-Datei oder ein Bericht in einem der drei Ordner von LOGS (STAMM, USER, BENCH) öffnet auf [Logs](#logs) im Tab dieses Ordners, ein Bericht als Text: die Namen, die LOGS listet (`log_select_lists()`), darunter jede Datei, die die Liste als BERICHT kennzeichnet; eine Datei, die LOGS nicht öffnet, eine über 2GiB weniger 1 Byte, zeigt die Liste von LOGS mit dem Grund; nach einem Kartentausch seit dem Listen öffnet sich nichts, und FILES meldet `Die Karte wurde entnommen oder getauscht. Tippe auf AKTUALISIEREN.` Eine Datei, die der Logger noch schreibt, öffnet sich nicht, ÖFFNEN ist grau und meldet `ATEST012.TXT wird gerade geschrieben.`; eine Datei, die seit dem Listen nicht mehr auf der Karte ist, meldet `LIMIT013.TXT ist nicht auf der Karte. Tippe auf AKTUALISIEREN.` Jede andere Datei: `LOGS öffnet .csv-Dateien und Berichte in STAMM, USER und BENCH.` |
 
 Ein vorhandener Name wird nie überschrieben: KOPIEREN, VERSCHIEBEN,
 UMBENENNEN und NEU lehnen ihn ab mit `NOTES.TXT gibt es dort schon.` Eine
@@ -2842,6 +2851,40 @@ Log-Ordner kopiert oder umbenannt wurde. KOPIEREN und VERSCHIEBEN
 in den Ordner, in dem der Eintrag liegt, oder eines Ordners in sich selbst
 werden abgelehnt:
 `Beide Seiten zeigen diesen Ordner, oder das Ziel liegt darin.`
+
+### AKTUALISIEREN
+
+AKTUALISIEREN sieht in den Steckplatz und liest dann den Ordner jeder
+Spalte neu, eine Spalte nach der anderen, an der Seite, die die Spalte
+zeigt: ab dem ersten Eintrag dieser Seite, so wie VORIGE und NÄCHSTE ihre
+Seiten benennen. Jede Spalte behält ihre Stelle:
+
+- der Eintrag in der obersten Zeile der Spalte bleibt oben; ist er nicht
+  mehr auf der Karte, steht der Eintrag oben, der jetzt an seiner Stelle
+  in der Reihenfolge steht;
+- der gewählte Eintrag bleibt gewählt. Ist er nicht mehr auf der Karte,
+  wird der Eintrag an seiner Stelle gewählt, der nächste in der
+  Reihenfolge; die letzte Zeile, wenn er der letzte Eintrag des Ordners
+  war; keiner, wenn die Seite leer ist oder seine Stelle auf der nächsten
+  Seite liegt;
+- fehlt der erste Eintrag der Seite auf der Karte, benennt er trotzdem
+  seine Stelle, und die Seite beginnt beim nächsten Eintrag. Eine Seite,
+  auf der ab dieser Stelle nichts mehr steht, ist die letzte Seite des
+  Ordners;
+- eine Seite mit weniger Zeilen als zuvor zeigt ihre letzten 6 Zeilen,
+  ohne leere Zeile darunter;
+- ein Ordner, der am Computer von der Karte gelöscht wurde, zeigt
+  `Dieser Ordner ist nicht auf der Karte.` ohne Zeilen, und die Taste mit
+  dem Pfad führt aus ihm heraus;
+- ohne Karte zeigen beide Spalten
+  `Keine Karte. Setze eine Karte ein und tippe auf AKTUALISIEREN.`; eine
+  danach eingesetzte Karte ist eine neue Karte, und beide Spalten beginnen
+  wieder im Stammverzeichnis und im Ordner User-Logs.
+
+Neue Einträge stehen an ihrer Stelle in der Reihenfolge. AKTUALISIEREN
+während einer Liste, einer INFO oder eines Auftrags wartet, bis diese
+Anfrage beantwortet ist: Die Karten-Task nimmt eine Anfrage nach der
+anderen.
 
 ### Die Schreibsperre
 

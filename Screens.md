@@ -1470,8 +1470,10 @@ program a servo.` and `Set SERVO TESTER to PORT 1 to PORT 4 on SETUP >
 OUTPUTS.`, and CONNECT is locked. While it holds the port it stays open: CLOSE and the
 home tag open LEAVE PROGRAMMING, and while the port moves into or out of
 programming they do nothing. Leaving SERVO leaves the port as it is; back
-on SERVO the programmer is open again on PROGRAM. ARM is drawn disabled and
-takes no press, CENTRE, RELEASE and STOP work, and COMMANDED reads `---`: the
+on SERVO the programmer is open again on PROGRAM. ARM is drawn disabled; a
+press on it arms nothing and shows `Cannot switch to ARMED: a port is in
+use by the servo programmer.` in the alert band, on SERVO and on MOTOR &
+ESC alike. CENTRE, RELEASE and STOP work, and COMMANDED reads `---`: the
 tester sends no pulse to the port. In PWM with a PD mini answering, the
 programmer's PORT row names the voltage and the current limit CONNECT sets,
 `PORT  5.0V  1000mA`. The set points and OUTPUT ON of
@@ -1511,7 +1513,10 @@ The Hitec programmer opens from the row `Hitec servos` with the same
 geometry: five tabs (SERVO, MOTION, TRAVEL, PROTECT, INFO) and CLOSE, rows
 of 48px at a 56px pitch, values of 150px and a value tab's wide values of
 260px, notes in the 10 x 20 face to 4px above the alert band, and hold
-pages with a 300 x 56px hold button and CANCEL 180 x 56px. It reads only.
+pages with a 300 x 56px hold button and CANCEL 180 x 56px. It reads the
+servo and writes the edited values back: a tap on a writable value opens a
+list of up to 6 entries or the keypad, ENABLE WRITE TO SERVO on SERVO is
+the write switch, and WRITE n VALUES, 220px wide, opens the write page.
 The SERIES row sets D SERIES or CLASSIC before CONNECT; the PORT row names
 the port, its GPIO, the series, the receive mode and the supply CONNECT
 sets. While it holds the port, ARM, the SET row's set points and OUTPUT ON,
@@ -1525,6 +1530,7 @@ servos](HitecProgrammer) holds the rows, the flow and the messages.
 ![The Hitec programmer, the tester holding the port](img/servo-hitec.png)
 ![A D485HW read](img/servo-hitec-read.png)
 ![A port another session holds](img/servo-hitec-other.png)
+![The write page](img/servo-hitec-write.png)
 
 ### Settings
 
@@ -2536,28 +2542,29 @@ right-aligned (`512B`, `14kB`, `7.0MB`, `8.00GB`; binary units, 1kB is
 | State | Meaning |
 |---|---|
 | FIXED | a folder the bench keeps: the two log folders, `BENCH/ESC/CONF`, `BENCH/KST/CONF`, `BENCH/HITEC/CONF` and the folders on the way to them, `BENCH` and `USER` among them. No RENAME, MOVE or DELETE |
-| LOCKED | the servo programmer's record, `BENCH/KST/CONF/KST.TXT`, and its `KST.NEW` while it is written. INFO only |
+| LOCKED | the servo programmers' records, `BENCH/KST/CONF/KST.TXT` and `BENCH/HITEC/CONF/HITEC.TXT`, and their `KST.NEW` and `HITEC.NEW` while they are written. INFO only |
 | WRITING | a file the logger has open. INFO only |
 
 The fault log takes COPY and DELETE only while the IOmcu link is up: with
 the link down the panel writes to it every 5s.
 
-The footer, body y 440 to 492, holds OPEN, COPY, MOVE, RENAME, DELETE, NEW
-and INFO, 118 x 52px, and RESCAN, 140 x 52px, 6px apart; it ends 4px
-above the alert band. A button that would be refused is drawn dimmed; a tap
-on it says why in the message line, two lines of the 12 x 24 face over the
-footer.
+The footer, body y 440 to 492, holds RESCAN, 140 x 52px, at the left, as
+on [Logs](#logs), then COPY, MOVE, RENAME, DELETE, NEW, INFO and OPEN,
+118 x 52px, OPEN at the right margin; the buttons stand 6px apart, and the
+footer ends 4px above the alert band. A button that would be refused is
+drawn dimmed; a tap on it says why in the message line, two lines of the
+12 x 24 face over the footer.
 
 | Button | What it does |
 |---|---|
-| OPEN | enters a folder; a CSV file or a report in one of LOGS' three folders (ROOT, USER, BENCH) opens on [Logs](#logs) on that folder's tab, a report as text: the names LOGS lists (`log_select_lists()`), every file the list labels REPORT among them; a file LOGS does not open, one over 2GiB less 1 byte, shows LOGS' list with the reason; a card swapped since FILES listed the file opens nothing and says `The card was taken out or swapped. Tap RESCAN.` A file the logger still writes is not opened, OPEN is grey and says `ATEST012.TXT is being written.`; a file gone from the card since FILES listed it says `LIMIT013.TXT is not on the card. Tap RESCAN.` Any other file: `LOGS opens .csv files and reports in ROOT, USER and BENCH.` |
+| RESCAN | looks at the slot and reads each pane again at the page it shows; see [RESCAN](#rescan) |
 | COPY | copies the selected file into the other pane's folder. Folders are not copied |
 | MOVE | moves the selected file or folder into the other pane's folder |
 | RENAME | opens the keyboard with the entry's name |
 | DELETE | asks first. A run's CSV takes its report along; a folder is deleted only when empty |
 | NEW | FOLDER or TEXT FILE, then the keyboard for its name; a text file is made empty |
 | INFO | the entry's name, folder, kind, size or entries, time and rule |
-| RESCAN | looks at the slot and reads both panes from their first pages |
+| OPEN | enters a folder; a CSV file or a report in one of LOGS' three folders (ROOT, USER, BENCH) opens on [Logs](#logs) on that folder's tab, a report as text: the names LOGS lists (`log_select_lists()`), every file the list labels REPORT among them; a file LOGS does not open, one over 2GiB less 1 byte, shows LOGS' list with the reason; a card swapped since FILES listed the file opens nothing and says `The card was taken out or swapped. Tap RESCAN.` A file the logger still writes is not opened, OPEN is grey and says `ATEST012.TXT is being written.`; a file gone from the card since FILES listed it says `LIMIT013.TXT is not on the card. Tap RESCAN.` Any other file: `LOGS opens .csv files and reports in ROOT, USER and BENCH.` |
 
 An existing name is never overwritten: COPY, MOVE, RENAME and NEW refuse
 it with `NOTES.TXT exists there already.` A copy is written under the
@@ -2567,6 +2574,33 @@ logger walks its folders again before its next file, so the next run
 takes a number above a log copied or renamed into a log folder. COPY and MOVE into the
 folder the entry is in, or a folder into itself, are refused:
 `Both panes show this folder, or the target is inside it.`
+
+### RESCAN
+
+RESCAN looks at the slot, then reads each pane's folder again, one pane
+after the other, at the page the pane shows: from that page's first entry,
+as PREV and NEXT name their pages. Each pane keeps its place:
+
+- the entry on the pane's top row stays on top; when it has gone from the
+  card, the entry now at its place in the order is on top;
+- the selected entry stays selected. When it has gone from the card, the
+  entry now at its place is selected, the next one in the order; the last
+  row when it was the folder's last entry; none when the page is empty or
+  when its place is on the next page;
+- the page's first entry gone from the card still names its place, and the
+  page starts at the next entry. A page with nothing left from that place
+  on is the folder's last page;
+- a page that holds fewer rows than before shows its last 6 rows, with no
+  empty row under them;
+- a folder removed from the card on a computer shows
+  `This folder is not on the card.` with no rows, and UP leads out of it;
+- with no card both panes read `No card. Insert one and tap RESCAN.`; a
+  card put in after that is a new card, and both panes start again in the
+  root and the User log folder.
+
+New entries are listed in their place in the order. RESCAN during a
+listing, INFO or a job waits until that request is answered: the card task
+takes one request at a time.
 
 ### The write gate
 
