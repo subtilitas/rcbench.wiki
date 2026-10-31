@@ -203,7 +203,7 @@ On a PRECHARGE line:
 open line receives by PRECHARGE. An IOmcu speaking 4.23 refuses a write
 that reaches register 23 with READ_ONLY and receives with the pull-up; the
 panel then marks the setting on SETUP
-([INTERFACES: the programming port](Screens#interfaces-the-programming-port)).
+([Hitec D receive](HitecProgrammer#hitec-d-receive)).
 What is measured and what is not:
 [`protocols/hitec`](https://github.com/subtilitas/rcbench/blob/main/protocols/hitec/README.md#receive-by-precharge-and-sample).
 
