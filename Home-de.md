@@ -41,6 +41,7 @@ Zeitanforderungen). Beide sind über CAN (Controller Area Network) mit
 | [Der Link](Link-de) | CAN-Verkabelung, Verhalten bei Ausfall, das Page-Protokoll |
 | [Der Programmierport für Servos von KST und Chaservo](LinkKST-de) | Das Drahtprotokoll des Programmierports für Servos von KST und Chaservo |
 | [Der Programmierport für Servos von Hitec](LinkHitec-de) | Das Drahtprotokoll des Programmierports für Servos von Hitec |
+| [Die Pages für ESC-Einstellungen](LinkEsc-de) | Die Pages, die die Einstellungen eines ESC über seinen Signaldraht lesen und schreiben |
 | [Die INA3221-Map und ihre Fenster](LinkSensors-de) | Die Map der INA3221-Strommonitore und ihre Abtastfenster |
 | [Die Prüfstandskonsole](BenchConsole-de) | Die Befehlskonsole des IOmcu an seinem USB-Serial-Port, ein Werkzeug des Prüfstands |
 | [DShot und die Output-Treiber](DShot-de) | DShot-Frames, Telemetrie und die Output-Treiber |
