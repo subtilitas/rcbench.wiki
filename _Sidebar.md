@@ -30,6 +30,7 @@ Reference
 - [DShot and the output drivers](DShot)
 - [The OpenYGE protocol](OpenYGE)
 - [ESC programming profiles](EscProfiles)
+- [ESC signal wire](EscWire)
 - [Performance](Performance)
 - [Interface language](Language)
 
@@ -63,5 +64,6 @@ Referenz
 - [DShot und die Output-Treiber](DShot-de)
 - [Das OpenYGE-Protokoll](OpenYGE-de)
 - [ESC-Programmierprofile](EscProfiles-de)
+- [ESC-Signalleitung](EscWire-de)
 - [Performance](Performance-de)
 - [Sprache der Oberfläche](Language-de)

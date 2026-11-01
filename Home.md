@@ -46,6 +46,7 @@ Network) at 1Mbit/s.
 | [DShot and the output drivers](DShot) | DShot frames, telemetry and the output drivers |
 | [The OpenYGE protocol](OpenYGE) | ESC telemetry and parameter protocol specification |
 | [ESC programming profiles](EscProfiles) | The profiles for ESC programming |
+| [ESC signal wire](EscWire) | Reading and writing an ESC's settings over its signal wire: AM32, Bluejay, BLHeli_S, ESCape32 |
 | [Performance](Performance) | Rendering budget in cache-line fills |
 | [Interface language](Language) | The interface language and its texts |
 

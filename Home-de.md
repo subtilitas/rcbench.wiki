@@ -47,6 +47,7 @@ Zeitanforderungen). Beide sind über CAN (Controller Area Network) mit
 | [DShot und die Output-Treiber](DShot-de) | DShot-Frames, Telemetrie und die Output-Treiber |
 | [Das OpenYGE-Protokoll](OpenYGE-de) | Spezifikation des ESC-Telemetrie- und Parameterprotokolls |
 | [ESC-Programmierprofile](EscProfiles-de) | Die Profile für die ESC-Programmierung |
+| [ESC-Signalleitung](EscWire-de) | Einstellungen eines ESC über die Signalleitung lesen und schreiben: AM32, Bluejay, BLHeli_S, ESCape32 |
 | [Performance](Performance-de) | Zeichenbudget in Cache-Line-Fills |
 | [Sprache der Oberfläche](Language-de) | Die Sprache der Oberfläche und ihre Texte |
 
