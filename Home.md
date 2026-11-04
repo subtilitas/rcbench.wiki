@@ -30,6 +30,7 @@ Network) at 1Mbit/s.
 | Program an ESC through its throttle-stick menu | [Stick programming](StickProgramming) |
 | Connect a receiver and inspect its output | [Receiver buses](Receivers) |
 | Stop mechanisms and the external circuit they require | [Safety](Safety) |
+| Stop with STOP, and reset it | [STOP as an emergency stop](Stop) |
 | ESCs with BLHeli_32 firmware: what is and is not supported | [Parameters of ESCs with BLHeli_32 firmware](BLHeli32) |
 
 ## Reference

@@ -16,6 +16,7 @@ Using the bench
 - [Stick programming](StickProgramming)
 - [Receiver buses](Receivers)
 - [Safety](Safety)
+- [STOP as an emergency stop](Stop)
 - [Parameters of ESCs with BLHeli_32 firmware](BLHeli32)
 
 Reference
@@ -50,6 +51,7 @@ Den Prüfstand benutzen
 - [Stick-Programmierung](StickProgramming-de)
 - [Empfängerbusse](Receivers-de)
 - [Sicherheit](Safety-de)
+- [STOP als Not-Aus](Stop-de)
 - [Parameter von ESCs mit BLHeli_32-Firmware](BLHeli32-de)
 
 Referenz
