@@ -47,7 +47,7 @@ Den Prüfstand benutzen
 - [Bildschirme](Screens-de)
 - [Auswuchten](Balance-de)
 - [Servoverfahren](Servo-de)
-- [Servo-Programmierer für KST- und Chaservo-Servos](ServoProgrammer-de)
+- [Servoprogrammierung für KST- und Chaservo-Servos](ServoProgrammer-de)
 - [Servoprogrammierung für Hitec-Servos](HitecProgrammer-de)
 - [Die Bluetooth-IMU](IMU-de)
 - [Stick-Programmierung](StickProgramming-de)
