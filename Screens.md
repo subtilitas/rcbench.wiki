@@ -309,7 +309,7 @@ on the left card decides the first pages:
 | SERVO LIVE and SWEEP | the horn's angle, the dial and the readings (3) |
 | SERVO TEST | the AUTOMATIC TEST card, the caps and the plot (3); PORT, READY, the rail line, ARM + START and OPTIONS (5) |
 | SERVO LIMIT RUN | LOW END with HIGH END, and the state lines (2); PORT, READY, the rail line, ARM + START and OPTIONS (5) |
-| SERVO RUDDER | LENGTH, the drive buttons, ZERO and RESET MAX (4); DEFLECTION, TRAILING EDGE and the state lines (3) |
+| SERVO RUDDER | LENGTH, the drive buttons, ZERO, RESET MAX and, without a knob that answers, -10us and +10us (4 or 5); DEFLECTION, TRAILING EDGE and the state lines (3) |
 | SERVO RUDDER AUTO | the targets, MARGIN and TOLERANCE, ZERO (3); DEFLECTION and TRAILING EDGE (2); PORT, READY, the rail line, ARM + START and OPTIONS (5) |
 | SERVO LIVE, SWEEP and RUDDER, SAFE | PORT, READY, the rail line, ARM and OPTIONS (5); SET V, the plot, SPEED, the type and the buttons on LIVE and SWEEP (5), SET V, the plot, the type and the side view on RUDDER (4); SET V not on the rbmod carrier's programming port |
 | SERVO KST and HITEC, SERVO tab | the tabs, CONNECT, READ ALL and TYPE on KST, SERIES (FILES while the port is held) and READ ALL on HITEC, the notes (5); FILES and MORE on KST, MORE and AFTER STOP on HITEC, ENABLE WRITE TO SERVO, RESTORE, WRITE n VALUES (5); PORT, READY, the rail line, WRITE and OPTIONS (5) |
@@ -631,7 +631,7 @@ The fill of a button says what a press does to an output.
 
 | Class | Buttons | Available | Active | Waiting | Refused |
 | --- | --- | --- | --- | --- | --- |
-| Output action: switches an output on, arms, starts a run, writes a servo | ARM, OUTPUT ON, PROG 5V ON, HOLD 2s: ARM + START on TEST, RUDDER AUTO and LIMIT RUN, CENTER on LIVE, SWEEP on SWEEP, 1000us, CENTER, 2000us and ZERO on RUDDER, the programmers' CONNECT, ENABLE WRITE TO SERVO, WRITE n VALUES and MOVE SERVO | green (`UI_C_OK`) | red (`UI_C_DANGER`): an output is on, ARMED, a write runs, the servo is driven; the label says what a press stops (DISARM, OUTPUT OFF, STOP RUN, PAUSE, LEAVE, ABORT, ON) | amber (`UI_C_WARN`): PAUSED, WAIT, the step of ARM + START and of ARM on LIVE, SWEEP and RUDDER | grey (`ui_button_off_fill()`), faint label |
+| Output action: switches an output on, arms, starts a run, writes a servo | ARM, OUTPUT ON, PROG 5V ON, HOLD 2s: ARM + START on TEST, RUDDER AUTO and LIMIT RUN, CENTER on LIVE, SWEEP on SWEEP, 1000us, CENTER, 2000us, -10us, +10us and ZERO on RUDDER, the programmers' CONNECT, ENABLE WRITE TO SERVO, WRITE n VALUES and MOVE SERVO | green (`UI_C_OK`) | red (`UI_C_DANGER`): an output is on, ARMED, a write runs, the servo is driven; the label says what a press stops (DISARM, OUTPUT OFF, STOP RUN, PAUSE, LEAVE, ABORT, ON) | amber (`UI_C_WARN`): PAUSED, WAIT, the step of ARM + START and of ARM on LIVE, SWEEP and RUDDER | grey (`ui_button_off_fill()`), faint label |
 | Emergency | STOP | red | red, flashes on the press | - | never |
 | Edit | `-` `+`, value boxes, RESET MAX, RESET CATEGORY on SETUP, DISCARD, READ AGAIN | neutral (`UI_C_PANEL_HI`) | - | - | grey |
 | SAVE on SETUP | SAVE, SAVED, WHEN IDLE, NOT SAVED | green while something is unsaved (SAVE) | - | amber (WHEN IDLE) | neutral with the label in red (NOT SAVED); SAVED is neutral |
@@ -1672,7 +1672,7 @@ SERVO opens on its hub: eight tiles of 328 x 130px in SETUP's grid, at x
 | SWEEP | SWEEP | the dial with the sweep; OPTIONS opens CURVE, SPEED, RANGE and DWELL TIME |
 | TEST | TEST | the AUTOMATIC TEST card, SUPPLY's caps, the plot and the run's box, the READY card in place of the output card, HOLD 2s: ARM + START in the footer; OPTIONS opens the automatic test's list |
 | LIMIT RUN | LIMIT RUN | the mode and output lines, LOW END and HIGH END and the state lines on the left card, the READY card in place of the output card, HOLD 2s: ARM + START in the footer; OPTIONS opens MODE, SERVO, SERVO PULSES, CURRENT, Wait before PWM, DUT NAME and USER LOGS ([Running it](Servo#running-it)) |
-| RUDDER | RUDDER | deflection in ° and mm, LENGTH, 1000us, CENTER, 2000us, ZERO and RESET MAX ([Rudder deflection](Servo#rudder-deflection)) |
+| RUDDER | RUDDER | deflection in ° and mm, LENGTH, 1000us, CENTER, 2000us, ZERO and RESET MAX, -10us and +10us without a knob that answers ([Rudder deflection](Servo#rudder-deflection)) |
 | RUDDER AUTO | RUDDER AUTO | AUTO's box in place of LENGTH and the drive buttons, the READY card in place of the output card, HOLD 2s: ARM + START in the footer ([AUTO end points](Servo#auto-end-points)) |
 | KST | SERVO > KST | the KST and Chaservo programmer over the left card ([Programmer](#programmer)) |
 | HITEC | HITEC | the Hitec programmer over the left card ([Hitec programmer](#hitec-programmer)) |
@@ -1969,6 +1969,7 @@ What each control does while the bench is SAFE:
 | --- | --- | --- |
 | The dial | refused: no command, the horn and COMMANDED stay | commands the position under the finger |
 | Rotary knob | refused; the turn is not kept | moves the horn from the commanded value |
+| -10us, +10us on RUDDER, while Rotary knob is OFF or the knob does not answer | refused; drawn dimmed | moves the pulse 10us from the commanded value, a hold repeats; a hold stops at TRAVEL or PULSE MIN or MAX, whichever comes first |
 | CENTER | refused; drawn dimmed | commands PULSE CENTER plus TRIM |
 | SWEEP, PAUSE, PAUSED | refused; drawn dimmed | starts, pauses and resumes the sweep |
 | RELEASE | sends the release; the value shown stays | centers the surfaces; the value shown becomes the rest |
@@ -5353,10 +5354,14 @@ bench is idle.
 - It dims only while the bench is idle, by the same facts as the
   screenshot's popup ([The popup](#the-popup)): SAFE with no arm waiting,
   the supply and PROG 5V off, no port held, no programming session, card
-  job, sweep, test, limit run, ESC STICK run, update, FAULT bit, fault log
-  write or open log. A frame that finds any of them sets 100% at once and
-  starts the minutes again. An ARMED bench or an output that is on is never
-  behind a dim screen.
+  job, sweep, test, limit run, ESC STICK run, update, FAULT bit or open
+  log. A frame that finds any of them sets 100% at once and starts the
+  minutes again. An ARMED bench or an output that is on is never behind a
+  dim screen.
+- A line on its way to the card's fault log does not count. The popup
+  waits for it, so the screenshot and the line do not share the card. The
+  link report writes one every 60s while the link to the IOmcu is up and
+  every 5s while it is down.
 - Any touch event sets 100% and starts the minutes again.
 - The press that comes down on a dim screen only wakes it. Its DOWN, MOVEs
   and UP reach no screen, so it opens, steps or switches nothing. A second
@@ -5374,6 +5379,19 @@ bench is idle.
 - The rule is `shared/ui/screen_dim.c`, held by `test_screen_dim`; the
   render loop sets the duty with `board_backlight_percent()` when it
   changes.
+- The console prints the rule's state every 300 frames, 5.0s at 60.4fps
+  ([Performance](Performance#on-the-board)):
+
+  ```text
+  I (…) rcbench: dim: after 5min awake, 37s since touch UP id 0x81 injector, PWM 100%
+  ```
+
+  The setting, dim or awake, the whole seconds since the minutes last
+  started, what started them, and the duty last set. The cause is
+  `start`, `touch <DOWN|MOVE|UP> id 0x<id> <glass|injector>`, `busy
+  <fact>` with the popup's first fact that is not idle (`armed`, `supply`,
+  `recording` and the others), or `off` for 0 minutes. A track id with bit
+  0x80 set is a contact of the touch injector beside the glass.
 
 ### PANEL: the rotary knob
 
@@ -5438,6 +5456,11 @@ across a third of its travel from -travel to +travel.
   unacknowledged probe to 0x06 every 100ms. In the host tests' model of the
   bus that changes nothing else. On the panel it is not measured: 0x00 to
   0x07 have not been scanned on this board.
+- Without a knob that answers, RUDDER shows -10us and +10us in its place:
+  while Rotary knob is OFF, or ON and the last poll went unanswered
+  ([Rudder deflection](Servo#rudder-deflection)). A sensor that answers
+  with no magnet over it counts as answering, since it reports no magnet
+  status: the keys stay hidden until Rotary knob is OFF.
 - The knob's direction, noise and behaviour without a magnet have not been
   measured on hardware.
 
