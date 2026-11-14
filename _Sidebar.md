@@ -6,6 +6,7 @@ Using the bench
 
 - [What this is for](Manifest)
 - [Building](Building)
+- [The ESP32-C6 radio](C6)
 - [Bringing up the link](Bringup)
 - [First run on hardware](FirstRun)
 - [Screens](Screens)
@@ -15,6 +16,7 @@ Using the bench
 - [Servo programmer for Hitec servos](HitecProgrammer)
 - [MOVE SERVO on the Hitec programmer](HitecMove)
 - [The Bluetooth IMU](IMU)
+- [The M5Stack Dial](Dial)
 - [Stick programming](StickProgramming)
 - [Receiver buses](Receivers)
 - [Safety](Safety)
@@ -43,6 +45,7 @@ Den Prüfstand benutzen
 
 - [Worum es geht](Manifest-de)
 - [Bauen](Building-de)
+- [Der Funk über den ESP32-C6](C6-de)
 - [Den Link in Betrieb nehmen](Bringup-de)
 - [Erster Lauf auf der Hardware](FirstRun-de)
 - [Bildschirme](Screens-de)
@@ -52,6 +55,7 @@ Den Prüfstand benutzen
 - [Servoprogrammierung für Hitec-Servos](HitecProgrammer-de)
 - [SERVO BEWEGEN in der Hitec-Programmierung](HitecMove-de)
 - [Die Bluetooth-IMU](IMU-de)
+- [Das M5Stack Dial](Dial-de)
 - [Stick-Programmierung](StickProgramming-de)
 - [Empfängerbusse](Receivers-de)
 - [Sicherheit](Safety-de)
