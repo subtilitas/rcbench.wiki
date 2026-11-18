@@ -323,6 +323,9 @@ alle ihre Hilfeseiten auch in ARMED sichtbar.
 
 ![Die Hilfe von OUTPUTS auf Seite 1](img/de/help-outputs.png)
 
+Solange die [Frage-Karte](#einen-pin-zwischen-protokollen-verschieben) von
+OUTPUTS offen ist, zeigt die Hilfe keine Seite, wie bei einer offenen Liste.
+
 ![Die Hilfe von LOGS auf Seite 1](img/de/help-logs.png)
 
 ![Die Hilfe von FILES auf Seite 1](img/de/help-files.png)
@@ -454,7 +457,7 @@ erklären ihre Lage.
 | Halten bei wartendem Bild | ersetzt es im selben Speicherbereich: `Neuer Screenshot aufgenommen. Er ersetzt den wartenden.` |
 | Halten, während ein abgebrochenes Speichern endet | kein Bild: `Kein Screenshot: Der letzte wird noch geschrieben.`, höchstens eine PNG-Zeile lang |
 | Ein fest gespeicherter Wert in der Anzeige | kein Bild: `Kein Screenshot: Diese Seite zeigt ein festes Passwort oder einen festen Code.` WI-FI lehnt ab, solange es ein festes [HOTSPOT-PASSWORT oder einen festen ZUGANGSCODE](#hotspot-passwort-und-zugangscode) zeigt: in der Ansicht dieses Werts, auf seiner Tastatur und in den Zeilen eines laufenden Funks mit einem der beiden fest. Ein Bild auf der Karte ist vom Browser lesbar. Ein ZUFALL-Passwort und ein ZUFALL-Code werden aufgenommen, denn sie enden mit der Sitzung |
-| Seiten ohne diese Haltegeste | SPLASH, der Busfehler-Seite, PANEL UPDATE und der Fortschritt des IOmcu-Updates: Sie haben kein Band. Die Frage des IOmcu-Updates und die Release-Erinnerung: Sie können nicht sagen, ob ein Dialog sie verdeckt, und das Popup würde sich erst öffnen, nachdem sie geschlossen wurden. MOTOR & ESC, der längste Titel, hat mit ARMED MOTOR und einem langen FEHLER-Chip keine Lücke |
+| Seiten ohne diese Haltegeste | SPLASH, der Busfehler-Seite, PANEL UPDATE und der Fortschritt des IOmcu-Updates: Sie haben kein Band. Die Release-Erinnerung: Sie kann nicht sagen, ob ein Dialog sie verdeckt, und das Popup würde sich erst öffnen, nachdem sie geschlossen wurde. MOTOR & ESC, der längste Titel, hat mit ARMED MOTOR und einem langen FEHLER-Chip keine Lücke |
 
 Die Render-Task nimmt den aktuellen Frame sofort auf, unabhängig vom
 Zustand des Prüfstands. Die Aufnahme liest und ändert keinen Ausgang;
@@ -660,7 +663,7 @@ ausgeblendet. Ein eintreffender Alarm ersetzt einen sichtbaren Hinweis.
 | ERLEDIGT eines Schritts vor einem Einschalten im Stick-Lauf | `Halte 2s, um den Schritt vor dem Einschalten der Versorgung zu bestätigen.` |
 | 2s HALTEN ZUM INSTALLIEREN auf WI-FI | `Halte 2s, um zu installieren.` |
 | 2s HALTEN: LADEN & INSTALLIEREN auf UPDATES und in der Update-Erinnerung | `Halte 2s, um zu laden und zu installieren.` |
-| 2s HALTEN ZUM IOMCU-UPDATE auf EINZELNE UPDATES und START im Bestätigungsdialog des IOmcu-Updates | `Halte 2s, um den IOmcu zu aktualisieren.` |
+| 2s HALTEN ZUM IOMCU-UPDATE in Schritt 2 von UPDATES und auf EINZELNE UPDATES | `Halte 2s, um den IOmcu zu aktualisieren.` |
 | 2s HALTEN ZUM C6-FUNK-UPDATE auf EINZELNE UPDATES | `Halte 2s, um den C6-Funk zu aktualisieren. Das WLAN bleibt bis zum Ende aus.` |
 | 2s HALTEN: C6-FIRMWARE DES PANELS NEU INSTALLIEREN auf EINZELNE UPDATES | `Halte 2s, um die C6-Firmware des Panels neu zu installieren. WLAN bleibt bis zum Ende aus.` |
 | 2s HALTEN ZUM DIAL-UPDATE auf EINZELNE UPDATES | `Halte 2s, um das Dial zu aktualisieren. Der Drehknopf ruht bis zur neuen Verbindung.` |
@@ -692,8 +695,8 @@ wartet.
   nicht neu; ein Druck blitzt einmal.
 - Eine Taste, die mit ihrem Halten verschwindet, etwa 2s HALTEN ZUM
   ÜBERNEHMEN einer Warnung, die Halte-Taste einer Programmier-Seite, 2s
-  HALTEN ZUM STARTEN eines Stick-Laufs, ÜBERSCHREIBEN und START im
-  Bestätigungsdialog des IOmcu-Updates, blitzt dort, wo sie gezeichnet war.
+  HALTEN ZUM STARTEN eines Stick-Laufs und ÜBERSCHREIBEN, blitzt dort, wo
+  sie gezeichnet war.
   Danach wird die Seite darunter neu gezeichnet.
 - Ein Zustand, der ohne Druck eintrifft, etwa ARMED von einer anderen
   Seite, lässt die Taste einmal aufblitzen.
@@ -5620,7 +5623,8 @@ Image ganz geschrieben und geprüft ist, vor der Neustartnotiz. Das Update
 des C6-Funkchips schreibt ihn bei Erfolg, mit der laufenden Version. Ein
 Stromausfall vor dem Schreiben hinterlässt keinen Lauf. Ein Versionstext
 über 16 Bytes wird nicht geschrieben, und eine bestehende Notiz wird
-gelöscht.
+gelöscht. Was ein Lauf nach dem Neustart tut, steht in
+[Updates: Nach einem Neustart](#nach-einem-neustart).
 
 Jeder Start liest die Notiz einmal, nach seiner Startprüfung:
 
@@ -5643,9 +5647,6 @@ Aktuelle Einschränkungen:
 - Eine Installation, deren NVS-Schreiben scheitert, meldet das auf der
   Konsole (`restart note not kept`), und ein Start ihres Builds, der
   zurückgeht, zeigt keine Zeile im Band.
-- Die Laufnotiz öffnet keinen Bildschirm: Nach einem Neustart öffnet sich
-  UPDATES nicht von selbst, und ein Lauf endet nur, wenn seine 2 Öffnungen
-  verbraucht sind oder eine andere Version läuft.
 - Hängt ein Versuchsstart vor der Bildschirmschleife, etwa beim Einhängen
   der Karte, wird er weder bestätigt noch automatisch zurückgesetzt.
   Der Task-Watchdog meldet den Fehler, löst aber keinen Neustart aus
@@ -7113,51 +7114,66 @@ LINK des Bands), bietet der Bildschirm NEUVERBINDEN an:
 
 Enthält der Panel-Build ein IOmcu-Image, bietet er es an, sobald der
 verbundene IOmcu einen anderen Build verwendet. Die Prüfung läuft bei jedem
-Verbindungsaufbau und vergleicht SHA-256-Digests (Secure Hash Algorithm).
-Versionsnummern sind für diesen Vergleich nicht maßgeblich. Ein anderer Build meldet den Alarm
-`IOmcu nutzt einen anderen Build. Aktualisiere ihn auf UPDATES.`, und
-die Frage öffnet sich auf dem Menü, solange der Prüfstand SAFE ist, der
-Ausgang der Versorgung aus, der Funk des Panels ganz aus und
-keine Installation eines Panel-Images im Gang. Ein START bei noch aktivem WLAN oder laufender Panel-Installation wird
-verworfen. Die Frage erscheint erneut, sobald beide Hindernisse entfallen.
+Verbindungsaufbau und vergleicht SHA-256-Digests (Secure Hash Algorithm),
+keine Versionsnummern. Ein anderer Build ist ein Angebot: Es öffnet
+[Updates](#updates) mit Schritt 2 (IOMCU) als aktuellem Schritt, einmal je
+Angebot, auf dem Menü, solange der Prüfstand SAFE ist, der Ausgang der
+Versorgung aus, der Funk des Panels ganz aus und keine Installation eines
+Panel-Images im Gang. Das Band sagt im selben Frame
+`IOmcu nutzt einen anderen Build. Aktualisiere ihn auf UPDATES.`.
 
-Solange etwas die Frage zurückhält, nennt der Alarm es anstelle von
+![UPDATES, von einem Angebot geöffnet](img/de/updates-offer.png)
+
+Die Karte von Schritt 2 nennt die laufende IOmcu-Version und die im Panel
+enthaltene Version ([Die Schritte](#die-schritte)).
+`2s HALTEN ZUM IOMCU-UPDATE` startet das Update: 2s Halten, die ARM-Geste
+mit demselben Überblenden. Ein älteres Image wird ebenfalls angeboten. Die
+Karte sagt dann `Die Firmware auf diesem Panel ist älter.` in der
+Warnfarbe, und das Halten ist dasselbe.
+
+Solange etwas das Öffnen zurückhält, nennt der Alarm es anstelle von
 `Aktualisiere ihn auf UPDATES.`. Er erscheint einmal je Angebot auf der
-ersten Seite mit Band und erneut, wenn die Frage auf etwas anderes wartet:
+ersten Seite mit Band und erneut, wenn das Öffnen auf etwas anderes
+wartet:
 
-| Die Frage wartet auf | Alarm |
+| Das Öffnen wartet auf | Alarm |
 | --- | --- |
-| SAFE und Netzteilausgang aus | `IOmcu nutzt einen anderen Build. Die Update-Frage öffnet bei SAFE und Netzteilausgang aus.` |
-| das WLAN des Panels aus | `IOmcu nutzt einen anderen Build. Die Update-Frage öffnet, sobald das WLAN des Panels aus ist.` |
-| das Ende der Panel-Installation | `IOmcu nutzt einen anderen Build. Die Update-Frage öffnet nach der Panel-Installation.` |
+| SAFE und Netzteilausgang aus | `IOmcu nutzt einen anderen Build. UPDATES öffnet bei SAFE und Netzteilausgang aus.` |
+| das WLAN des Panels aus | `IOmcu nutzt einen anderen Build. UPDATES öffnet, sobald das WLAN des Panels aus ist.` |
+| das Ende der Panel-Installation | `IOmcu nutzt einen anderen Build. UPDATES öffnet nach der Panel-Installation.` |
 
-![Die Frage zum IOmcu-Update](img/de/coproc-update.png)
+Wartet nach einem Neustart ein Update-Lauf darauf, UPDATES zu öffnen
+([Nach einem Neustart](#nach-einem-neustart)), trägt das Band die Zeile
+des Laufs, und das Angebot sagt nichts: eine Zeile je Frame. Das Öffnen
+durch den Lauf und das durch das Angebot sind ein Öffnen: UPDATES öffnet
+einmal, wenn beide fällig sind, und ein Angebot, das kommt, während
+UPDATES zu sehen ist, öffnet später nichts.
 
-Die Frage ist ein Kasten von 860 x 248px im Körper, ihre Zeilen in der
-Schrift 12 x 24px. ABBRECHEN und START sind je 398 x 56px, nebeneinander,
-START rechts; ihre Mitten liegen auf dem Panel bei x 305 und 719, y 376.
+Zwei Handlungen lehnen das Angebot ab:
 
-Die Frage nennt die laufende IOmcu-Version und die im Panel enthaltene
-Version. Ein Tipp auf ABBRECHEN schließt sie. Bis zum nächsten Neustart
-fragt das Panel für diese IOmcu-Version nicht erneut. Das Home-Feld lehnt
-das Angebot ebenfalls ab.
-SETUP > UPDATES startet das Update auch nach einer Ablehnung
-([Der IOmcu](#der-iomcu)). START braucht 2s Halten, die
-ARM-Geste mit demselben Überblenden.
+- SCHRITT ÜBERSPRINGEN in Schritt 2;
+- das Home-Feld, das UPDATES verlässt. Über der OPTIONEN-Liste, EINZELNE
+  UPDATES oder der Geräteseite schließt das Home-Feld zuerst diese und
+  lehnt nichts ab.
 
-Wird die Frage vom Panel überdeckt, zählt das nicht als Ablehnung. Das gilt
-für den Busfehler-Bildschirm nach 4000ms ohne Verbindung und für den Download
-von PANEL UPDATE. Das Angebot bleibt unbeantwortet; die Prüfung beim
-nächsten Verbindungsaufbau bietet es erneut an. Die Frage öffnet dann auf
-dem Menü unter denselben Bedingungen wie beim ersten Mal. Ein durch den Bildschirmwechsel abgebrochener Druck auf START löst kein
-Update aus.
+Eine Ablehnung gilt für das Angebot, das UPDATES gezeigt hat. Bis zum
+nächsten Neustart bietet das Panel diese IOmcu-Version nicht erneut an.
+EINZELNE UPDATES startet das Update auch nach einer Ablehnung
+([Der IOmcu](#der-iomcu)). Ein START bei noch aktivem WLAN oder laufender
+Panel-Installation wird verworfen; das Angebot kommt erneut, und Schritt 2
+nimmt es an, sobald beide Hindernisse entfallen.
 
-Ein älteres Image wird ebenfalls angeboten. Die Frage sagt dann `Die Firmware auf diesem Panel ist älter.` in der Warnfarbe, und START braucht dasselbe
-Halten.
+Öffnet das Panel eine andere Seite über UPDATES, zählt das nicht als
+Ablehnung. Das gilt für den Busfehler-Bildschirm nach 4000ms ohne
+Verbindung und für den Download von PANEL UPDATE. Das Angebot bleibt
+unbeantwortet; die Prüfung beim nächsten Verbindungsaufbau bietet es
+erneut an. Ein neues Angebot öffnet UPDATES unter denselben Bedingungen
+wie das erste, holt einen übersprungenen Schritt 2 zurück und beendet ein
+laufendes Halten in Schritt 2, da sich seine Versionen geändert haben
+können. Ein durch den Bildschirmwechsel abgebrochenes Halten löst kein
+Update aus. STOP lehnt nichts ab.
 
-![Ein älteres Image](img/de/coproc-update-older.png)
-
-Nach dem vollständigen Halten von START beginnt das Update. Die normale
+Nach dem vollständigen Halten beginnt das Update. Die normale
 Verbindung zum IOmcu wird unterbrochen, die Ausgänge sind aus, und der
 IOmcu lehnt ARM bis zum Ende des Updates ab. Die Fortschrittsanzeige füllt
 den Bildschirm. Er hat kein Band und kein STOP, wie der Bus-Fehler-Bildschirm:
@@ -7178,9 +7194,9 @@ Breite ab y 180, die Blockzahl und drei Hinweise in der Schrift 12 x 24px,
 | `IOmcu startet die neue Firmware.` | er in den neuen Slot neu startet, auf Probe |
 | `Neue Firmware wird dauerhaft übernommen.` | das Panel die Identität des neuen Images liest und BUY schreibt |
 
-Der Bildschirm kehrt zum Menü zurück, wenn das Update endet, oder zu
-UPDATES, wenn das Halten auf UPDATES es gestartet hat. Das Alarmband sagt
-dann, wie es endete:
+Der Bildschirm kehrt zu UPDATES zurück, wenn das Update endet. Das
+Alarmband sagt dann, wie es endete, und die Karte von Schritt 2 behält die
+Zeile eines Fehlschlags bis zum nächsten Versuch oder zum nächsten Start:
 
 | Alarm | Bedeutung |
 | --- | --- |
@@ -7200,9 +7216,6 @@ Geschrieben wird ausschließlich der inaktive Slot.
 [Link](Link-de#firmware-update-über-den-link) beschreibt Übertragung,
 Flash-Aufteilung und Grenzen. Die Dauer der Übertragung ist nicht
 gemessen.
-
-Die Frage öffnet sich vom Menü aus, nicht von LOGS: das Angebot kommt mit dem
-Link, und LOGS gehört der SD-Karte.
 
 ## Updates
 
@@ -7364,10 +7377,10 @@ Fußleiste.
 SCHRITT ÜBERSPRINGEN setzt das Bit des Schritts in einer Maske im RAM
 (Arbeitsspeicher), gelöscht beim Start des Panels und durch
 ÜBERSPRUNGENE SCHRITTE ZEIGEN. Auf dem Schritt des IOmcu lehnt es
-außerdem das stehende Angebot des IOmcu ab, wie ABBRECHEN auf der Frage
-des IOmcu: Die Frage und ihre Bandzeile kommen für dieses Angebot nicht
-wieder ([IOmcu-Update](#iomcu-update)). Ein laufendes Update wird nie
-übersprungen.
+außerdem das Angebot des IOmcu ab, das UPDATES gezeigt hat: Weder das
+Öffnen noch seine Bandzeile kommen für dieses Angebot wieder
+([IOmcu-Update](#iomcu-update)). Ein neues Angebot holt den Schritt
+zurück. Ein laufendes Update wird nie übersprungen.
 
 Ist kein Schritt aktuell, sagt die Karte `Alle Firmware ist aktuell.`,
 die laufende Version, das Heimnetz, das Ergebnis der letzten Suche und
@@ -7379,6 +7392,84 @@ Schritt übersprungen ist. NACH UPDATES SUCHEN ist in der Akzentfarbe
 gezeichnet.
 
 ![Die letzte Karte mit übersprungenem Dial](img/de/updates-done.png)
+
+### Nach einem Neustart
+
+Ein Update-Lauf enthält zwei Neustarts: nach der Installation des Panels
+und nach dem Update des C6-Funks. Die Laufnotiz im NVS (nichtflüchtiger
+Speicher) hält fest, dass ein Lauf steht
+([Installieren: PANEL UPDATE](#installieren-panel-update)); die Schritte
+werden nach dem Neustart neu aus dem entschieden, was das Panel weiß.
+
+Steht ein Lauf, öffnet sich UPDATES einmal je Start von selbst: im Menü,
+nach dem Splash, bei SAFE, ohne wartendes ARM, mit Netzteilausgang aus,
+ganz ausgeschaltetem Funk des Panels und ohne laufende
+Panel-Installation, also unter den Bedingungen, unter denen ein Angebot
+des IOmcu es öffnet. UPDATES öffnet einmal, wenn beide fällig sind: Das
+Öffnen durch den Lauf kommt im Frame zuerst, das Angebot gilt dort als
+gezeigt, und ein in diesem Start schon gezeigtes UPDATES, von Hand oder
+für ein Angebot geöffnet, verbraucht das Öffnen des Laufs. Ein Start mit
+Lauf verbraucht eine der 2 Öffnungen der Notiz, also öffnet ein Lauf
+UPDATES bei höchstens 2 Starts, ein Stromausfall dazwischen eingeschlossen.
+
+![Schritt 2 nach dem Neustart des Panels](img/de/updates-run-iomcu.png)
+
+Solange eine Bedingung das Öffnen zurückhält, nennt das Meldeband sie
+einmal, und wieder, wenn sich der Grund ändert:
+
+| Band | Bedingung |
+| --- | --- |
+| `Update-Lauf: UPDATES öffnet bei SAFE und Netzteilausgang aus.` | ARMED, ein wartendes ARM, oder der Netzteilausgang an oder im Einschalten |
+| `Update-Lauf: UPDATES öffnet, sobald das WLAN des Panels aus ist.` | eine Suche, ein Download oder der Bildschirm WI-FI hält den Funk an |
+| `Update-Lauf: UPDATES öffnet nach der Panel-Installation.` | ein Download oder eine Installation des Panels läuft |
+
+Auf einem anderen Bildschirm wartet es ohne Zeile. Die Suche beim Start
+([Die Suche](#die-suche)) läuft während eines Laufs nicht, und auch nicht,
+bevor der Start die Laufnotiz gelesen hat: Sie schaltet den Funk ein und
+sperrt den Schritt des IOmcu.
+
+Während eines Laufs warten der IOmcu ohne Verbindung und ein gebundenes,
+nicht verbundenes Gerät ([Die Schritte](#die-schritte)). Der Lauf endet,
+und die Notiz wird gelöscht, wenn:
+
+- das Home-Tag UPDATES verlässt. Das Home-Tag über der
+  Liste OPTIONEN, EINZELNE UPDATES oder der Seite der Funkgeräte schließt
+  zuerst diese und beendet nichts;
+- kein Schritt mehr sperrt, sobald der Bluetooth-LE-Client die Zeilen der
+  Funkgeräte veröffentlicht hat: Vorher gilt jedes Gerät als nicht
+  gebunden.
+
+Das Löschen ist ein Schreiben in den Flash, und ein Schreiben in den Flash
+hält beide Kerne an, darunter die Steuer-Task mit Heartbeat und STOP. Ein
+Lauf, der endet, während der Prüfstand ARMED ist, ein ARM wartet oder ein Netzteilausgang an ist oder angeht, behält seine Notiz,
+bis der Prüfstand SAFE ist und die Ausgänge aus sind.
+
+Beides beendet den Lauf nicht, solange ein C6-Update läuft oder sein
+Neustart ansteht: Die Notiz, die dieses Update für den Start danach
+geschrieben hat, bleibt. Ein Bildschirm, den das Panel über UPDATES
+öffnet, beendet nichts: PANEL UPDATE, der Fortschritt des IOmcu, der
+Busfehler-Bildschirm. Ein Build, der zurückging, findet eine Notiz mit
+einer anderen Version und löscht sie; sein Start öffnet nichts, und das
+Band behält die Zeile, dass der Start fehlschlug. Die Konsole nennt jedes
+Öffnen und jedes Ende:
+
+    I (…) rcbench: update run: UPDATES opened
+    I (…) rcbench: update run: ends, UPDATES left by the home tag
+    I (…) rcbench: update run: ends, no step left
+    I (…) fw_ota: run note: erased; the update run ends
+
+Aktuelle Einschränkungen:
+
+- Ein Panel, dessen Bluetooth-LE-Client nicht eingerichtet ist,
+  veröffentlicht keine Zeile eines Geräts und beendet keinen Lauf von
+  selbst: Das Home-Tag beendet ihn, oder die Öffnung des zweiten Starts
+  ist die letzte.
+- Bei einem Versuchsstart wird die Notiz gelesen, sobald der Build
+  bestätigt ist, bis zu 30s nach dem Start. Ein Angebot des IOmcu kann
+  UPDATES vorher öffnen; der Lauf öffnet in diesem Start dann nichts,
+  auch wenn das Home-Feld UPDATES vor dem Lesen der Notiz verlassen hat.
+- Zeit vom Start des Panels bis zu einem verbundenen Dial oder Knoten:
+  nicht gemessen.
 
 ### Die Suche
 
@@ -7579,9 +7670,10 @@ auf der Seite.
 Auf EINZELNE UPDATES zeigt die linke Spalte den IOmcu-Abschnitt: die laufende Version
 (`Läuft: 0.21.2`), die Version des enthaltenen Images
 (`Auf diesem Panel: 0.22.0`), eine Statuszeile und
-`2s HALTEN ZUM IOMCU-UPDATE`. Das Halten startet dasselbe Update mit derselben Fortschrittsanzeige wie
-die Frage beim Verbindungsaufbau ([IOmcu-Update](#iomcu-update)), auch wenn
-diese Frage zuvor abgelehnt wurde. Nach dem Update oder einem verworfenen
+`2s HALTEN ZUM IOMCU-UPDATE`. Das Halten startet dasselbe Update mit
+derselben Fortschrittsanzeige wie Schritt 2 auf UPDATES
+([IOmcu-Update](#iomcu-update)), auch wenn das Angebot zuvor abgelehnt
+wurde. Nach dem Update oder einem verworfenen
 START ohne begonnenes Update kehrt der Bildschirm zu UPDATES zurück,
 EINZELNE UPDATES geschlossen.
 
@@ -7609,11 +7701,13 @@ und der Geräte:
 | `Wartet: Die Installation der Panel-Firmware läuft.` | Eine Panel-Installation ist im Gang. |
 | `Ausgänge bleiben aus. ARMED ist bis zum Ende des Updates gesperrt.` | Das Halten startet das Update. Bei einem älteren Image lautet die Zeile `Die Firmware auf diesem Panel ist älter.` in der Warnfarbe, bei gleicher Versionsnummer `Gleiche Versionsnummer, aber ein anderer Build.` |
 
-Die Bedingungen sind die der Frage: ein anderer Build, der Prüfstand SAFE,
-der Netzteilausgang aus, der Funk ganz aus und keine Panel-Installation. Verwendet der IOmcu bereits den enthaltenen Build, bleibt die Taste zum
-Halten inaktiv. Auch die Frage beim Verbindungsaufbau erscheint dann nicht. Ein IOmcu einer
-anderen Protokoll-Hauptversion zeigt KEINE VERBINDUNG im Band und nimmt das
-Update trotzdem, wie die Frage es auch ihm anbietet.
+Die Bedingungen sind die von Schritt 2 und vom Öffnen durch ein Angebot:
+ein anderer Build, der Prüfstand SAFE, der Netzteilausgang aus, der Funk
+ganz aus und keine Panel-Installation. Verwendet der IOmcu bereits den
+enthaltenen Build, bleibt die Taste zum Halten inaktiv, und kein Angebot
+öffnet UPDATES. Ein IOmcu einer anderen Protokoll-Hauptversion zeigt KEINE
+VERBINDUNG im Band und nimmt das Update trotzdem; sein Angebot öffnet
+UPDATES wie jedes andere.
 
 ### Der C6-Funk
 
@@ -7660,7 +7754,7 @@ Alarmband sagt, wie ein Update endete:
 
 | Alarm | Bedeutung |
 | --- | --- |
-| `C6-Funk auf 2.13.0 aktualisiert. Das Panel startet neu.` | Der C6 hat das Image angenommen und geprüft; das Panel startet 3s später neu. |
+| `C6-Funk auf 2.13.0 aktualisiert. Das Panel startet neu.` | Der C6 hat das Image angenommen und geprüft; das Panel startet 3s später neu, und der Update-Lauf geht danach weiter ([Nach einem Neustart](#nach-einem-neustart)). |
 | `Der C6-Funk nimmt kein Update über SDIO an. Flashe ihn über Header H4.` | Der Beginn-Aufruf ist fehlgeschlagen oder abgelaufen: die Firmware des C6 hat kein Update über SDIO ([Der Funk über den ESP32-C6: Wiederherstellung über Header H4](C6-de#wiederherstellung-über-header-h4)). |
 | `Der C6-Funk hat nicht geantwortet. WLAN ist bis zum Neustart des Panels aus.` | Die Verbindung zum C6 ist ausgefallen. |
 | `C6-Update abgebrochen: <Grund>. Vorherige Firmware läuft.` | Ein Schreiben, die Prüfung im C6 oder das Aktivieren ist fehlgeschlagen (`Schreiben fehlgeschlagen`, `Prüfung im C6 fehlgeschlagen`, `Aktivierung fehlgeschlagen`), oder ein Schritt blieb über seine Grenze ohne Antwort (`keine Antwort`). |
@@ -7851,8 +7945,8 @@ entfällt die Suche für diesen Start.
 
 Findet die Suche ein neueres Release, erscheint die Erinnerung im Menü
 (OVERVIEW). Sie wartet, solange der Prüfstand ARMED ist, ARM angefordert
-ist, der Netzteilausgang eingeschaltet ist oder die Frage beziehungsweise
-Fortschrittsanzeige des IOmcu-Updates sichtbar ist. Sobald diese Hindernisse
+ist, der Netzteilausgang eingeschaltet ist oder das IOmcu-Update angeboten
+wird oder läuft. Sobald diese Hindernisse
 entfallen und das Menü zu sehen ist, öffnet sie sich.
 
 | Bedienelement | Wirkung |
@@ -8203,10 +8297,18 @@ Protokoll-Liste hält die 8 Protokolle in einer Spalte mit Zeilen von 48px
 zweiten Spalte mit denselben Zeilen daneben; mit 4 Einträgen ist die Liste
 600 x 392px groß und endet bei Körper-y 436. Darauf wird keine Katze gezeichnet.
 
-Ein Pin, den ein anderes Protokoll hält, wird grau gezeichnet, mit dem Namen
-dieses Protokolls darunter, wo ein freier Pin seine Pad-Nummer zeigt. Diese Bindung lässt sich unter dem zugehörigen Protokoll lösen. Ein
-reservierter Pin ist dagegen rot und durchgestrichen, weil seine feste
-Verdrahtung keine Auswahl erlaubt.
+Ein Pin, den ein anderes Protokoll hält, wird mit grau gefülltem Kästchen
+gezeichnet und mit dem Namen dieses Protokolls darunter, in voller Schrift in
+der Ansicht jedes Protokolls, wo ein freier Pin seine Pad-Nummer zeigt; bei
+unbestätigter Bindung ist der Name gedimmt. Das ist eine Wahl: ein Tippen
+auf die Zelle fragt, ob der Pin zum gewählten Protokoll wechselt, auf einer
+Karte neben der Zelle
+([Einen Pin zwischen Protokollen verschieben](#einen-pin-zwischen-protokollen-verschieben)).
+Ein reservierter Pin ist dagegen rot und durchgestrichen, weil seine feste
+Verdrahtung keine Auswahl erlaubt. Ein Tippen auf eine Zelle, die ein
+Programmierport oder eine Schnittstelle hält, setzt den Grund unter die
+Zählung, `GPIO 13: PROG-PORT. GIB IHN IM EINTRAG FREI` oder `GPIO 16:
+SENSORBUS, IN SENSORS`.
 
 Jede Zelle zeigt damit einen von vier Zuständen: in diesem Protokoll angehakt, von einem anderen gehalten und benannt,
 reserviert und durchgestrichen, oder frei und mit seiner Pad-Nummer.
@@ -8230,6 +8332,13 @@ IDENTITY-Register 5 am Link des IOmcu (Board 2).
   einer Zustandsmaschine des PIO (Programmable Input/Output) und wird
   neben beiden angeboten.
 - Die Zeile unter dem Protokoll zählt gegen 4.
+- Ein Tippen auf einen Ausgang, den ein anderes Protokoll hält, fragt
+  nach dem Verschieben, auf einer Karte über den Spalten 2 und 3; die
+  Karte nennt den Ausgang, `DIE LEITUNG AN PWM01 BEKOMMT AB DEM NÄCHSTEN
+  ARM DSHOT300.`. Ein Verschieben, das die Regel für Slice 2 bricht, wird
+  mit der Zeile oben abgelehnt.
+
+![PWM01 von SERVO PWM unter DSHOT300 angetippt](img/de/outputs-rbmod-take.png)
 
 ![Ein Eintrag PROG PORT auf dem Carrier](img/de/outputs-rbmod-port.png)
 
@@ -8280,9 +8389,12 @@ Eintrag der Liste und bindet nichts: er nimmt 0 Pins, darum steht unter ihm
 keine Pin-Zählung. Mit AUS gewählt zeigt jeder gebundene Pin den
 Namen des Protokolls, das ihn hält, in voller Helligkeit; die ganze Bindung
 und jeder Pin, den der IOmcu treibt, stehen also auf einem Bildschirm.
-Kein Pin lässt sich anhaken oder lösen: ein Tippen auf einen Pin bewirkt
-nichts und schreibt nichts, und die Zeile unter der Liste sagt
-`WÄHLE EIN PROTOKOLL, DANN TIPPE AUF PINS`. Das Öffnen des Bildschirms schreibt
+Kein Pin lässt sich anhaken oder lösen, und die Zeile unter der Liste sagt
+`WÄHLE EIN PROTOKOLL, DANN TIPPE AUF PINS`. Ein Tippen auf einen freien Pin
+bewirkt nichts. Ein Tippen auf einen gebundenen Pin schreibt nichts und
+fragt nichts; die Zeile nennt dann das Protokoll des Pins,
+`GPIO 7: DSHOT600. WÄHLE ERST EIN PROTOKOLL`, bis zur nächsten Wahl oder
+zum nächsten Tippen. Das Öffnen des Bildschirms schreibt
 nichts. Ein Protokoll in der Liste zu wählen verlässt die Übersicht, AUS zu
 wählen kehrt zu ihr zurück; keines von beiden schreibt etwas oder löst eine
 Bindung.
@@ -8404,8 +8516,29 @@ Die Tastenfarbe zeigt die Wirkung eines Tipps:
 | --- | --- | --- |
 | Elfenbein (Reihe näher an der Platine) oder Ebenholz (Reihe dahinter) | frei | bindet ihn an das gewählte Protokoll |
 | Akzentfarbe | im gewählten Protokoll gebunden | gibt ihn zurück |
-| grau | ein anderes Protokoll hält ihn, der Programmierport hat ihn, das gewählte Protokoll kann keinen Pin mehr nehmen, oder die Bindung ist nicht bestätigt | ändert nichts |
+| grau, die Nummer in 16 x 28 über einem Tag in 8 x 16 | ein anderes Protokoll, ein Programmierport oder eine Schnittstelle hält ihn; der Tag nennt den Halter | der Pin eines anderen Protokolls: fragt nach dem Verschieben ([Einen Pin zwischen Protokollen verschieben](#einen-pin-zwischen-protokollen-verschieben)); der eines Ports oder einer Schnittstelle: ändert nichts und setzt den Grund unter die Zählung |
+| grau, nur die Nummer in 20 x 36 | der Pin teilt einen PWM-Slice oder ein Compare-Register mit einem gebundenen Pin oder dem Pin eines Ports, das gewählte Protokoll kann keinen Pin mehr nehmen, oder die Bindung ist nicht bestätigt | ändert nichts; ein Tippen auf einen geteilten Slice oder ein geteiltes Register setzt den Grund unter die Zählung |
 | keine, rotes Kreuz auf dem Pad | vom IOmcu reserviert: GPIO 3 Heartbeat, GPIO 8 bis GPIO 12 CAN | — |
+
+Der Tag ist ein Rollenwort von höchstens 5 Zellen, 40px der 50px breiten
+Taste: die Nummer endet 33px unter der Oberkante, der Tag reicht von 35px bis
+51px, 5px über dem Fuß, wo die 8px-Fase 3px einschneidet. Das Dial
+(M5Stack-Drehknopf) nennt die Taste samt Tag, `GPIO 7 ESC`.
+
+| Tag | Halter |
+| --- | --- |
+| `ESC` | MOTOR PWM, DSHOT300, DSHOT600, DSHOT300 BIDIR, DSHOT600 BIDIR |
+| `SERVO` | SERVO PWM |
+| `PPM` | PPM |
+| `PORT` | der Programmierport, bei einem Prüfstand mit 1 Port oder solange die Anzahl unbekannt ist |
+| `PORT1` bis `PORT4` | dieser Programmierport, bei einem Prüfstand mit 2 bis 4 Ports |
+| `BUS` | SENSORBUS |
+| `PD` | PD MINI |
+| `PHASE` | PHASENABGRIFF |
+
+Eine gehaltene Taste trägt ihren Tag in der Ansicht jedes Protokolls, bei
+AUS, in einem PROG-PORT-Eintrag und bei unbestätigter Bindung. BELEGT nennt
+das genaue Protokoll.
 
 Benachbarte Tasten unterscheiden sich in Höhe und Farbe, wie die Tasten einer
 Klaviatur. Reservierte Pins haben keine Taste, damit sie nicht als wählbar erscheinen.
@@ -8436,6 +8569,9 @@ Bernstein der Grund, warum keine Taste hinzukommen kann:
 | `KEINE GÜLTIGE ZUORDNUNG IN DEN PAGES` | die Pages beschreiben keine Bindung |
 
 Diese Zeile erklärt, warum eine vollständig graue Platine keine Auswahl erlaubt.
+Ein Tippen auf eine gehaltene Taste, das nichts fragt, setzt seinen eigenen
+Grund zuerst dorthin, bis zur nächsten Wahl oder zum nächsten Tippen
+([Einen Pin zwischen Protokollen verschieben](#einen-pin-zwischen-protokollen-verschieben)).
 
 ![Acht von acht Slots belegt](img/de/outputs-full.png)
 
@@ -8448,8 +8584,9 @@ hält keinen Pin; die Slot-Zählung und BELEGT bleiben, und BELEGT führt dann
 jeden gebundenen Pin.
 
 Der Pin des Programmierports des IOmcu, ab Werk GPIO 13 (Pad 17), ist grau
-gezeichnet, solange kein Protokoll ihn hält, ein Tippen auf ihn ändert
-nichts, und BELEGT führt ihn als ersten unter `PROG-PORT`, ohne Kanal.
+mit dem Tag `PORT` gezeichnet, solange kein Protokoll ihn hält, ein Tippen auf ihn ändert
+nichts und setzt `GPIO 13: PROG-PORT 1. GIB IHN IM EINTRAG FREI` unter die
+Zählung (`PROG-PORT` bei einem Prüfstand mit einem Port), und BELEGT führt ihn als ersten unter `PROG-PORT`, ohne Kanal.
 Jeder Port, den der IOmcu meldet, höchstens 4, hält seinen Pin so, jeder
 einmal unter dem einen Namen `PROG-PORT` geführt, und die Slice-Regel
 unten wird gegen jeden geprüft. Ein
@@ -8464,7 +8601,7 @@ die Tasten den Pin dieses Ports:
 | --- | --- |
 | der Pin des Ports, hervorgehoben | erbittet keinen Pin |
 | eine freie Taste | erbittet diesen Pin |
-| grau, unter dem Namen eines anderen Ports (`PROG-PORT 2`), eines Protokolls oder einer Schnittstelle | ändert nichts |
+| grau mit Tag, unter dem Namen eines anderen Ports (`PROG-PORT 2`, Tag `PORT2`), eines Protokolls oder einer Schnittstelle | ändert nichts |
 | grau, `SLICE VON GPIO 4` oder `KANAL VON GPIO 12`, auf einem SERVO-PWM-Port | ändert nichts; die Zeile sagt `GPIO 5: TEILT PWM-SLICE MIT AUSGANG GPIO 4` oder `GPIO 28: GLEICHER PWM-KANAL WIE GPIO 12` |
 
 Für einen Port mit KEINE lässt sich jeder freie Pin wählen. Die Anforderung
@@ -8482,8 +8619,10 @@ Zählung: `GPIO 28: TEILT PWM-SLICE MIT PROG-PORT GPIO 13`,
 
 ![GPIO 13 beim Programmierport](img/de/outputs-prog.png)
 
-Ein Pin, den SETUP > SENSORS oder der Abschnitt PD MINI der SUPPLY-Optionen hält, ist ebenso grau, solange kein
-Protokoll ihn hält, ein Tippen darauf ändert nichts, und BELEGT führt ihn
+Ein Pin, den SETUP > SENSORS oder der Abschnitt PD MINI der SUPPLY-Optionen hält, ist ebenso grau, mit dem Tag `BUS`, `PD`
+oder `PHASE`, solange kein Protokoll ihn hält, ein Tippen darauf ändert nichts und nennt unter der
+Zählung den Bildschirm, der ihn einstellt (`GPIO 16: SENSORBUS, IN SENSORS`,
+`GPIO 18: PD MINI, IN SUPPLY`, `GPIO 22: PHASENABGRIFF, IN SENSORS`), und BELEGT führt ihn
 nach dem Programmierport unter `SENSORBUS`, `PD MINI` oder `PHASENABGRIFF`
 in Rot, ohne Kanal. Welche Pins das sind und wann, steht in der Tabelle
 unter [Outputs](#outputs). Nach einer Änderung unter SETUP sowie nach einer Annahme oder Ablehnung
@@ -8508,7 +8647,8 @@ N die ausgelassenen Zeilen.
 Ein Tippen auf eine Taste schreibt die Bindung sofort, und LETZTER
 SCHREIBVORGANG sagt, was daraus wurde. Solange die
 Bindung nicht bestätigt ist — ein Lesen schlug fehl, oder die Pages
-beschreiben keine Bindung — ist jede Taste grau, der Grund steht unter
+beschreiben keine Bindung — ist jede Taste grau, eine gehaltene Taste behält
+ihren Tag, der Grund steht unter
 der Zählung, und ein Tippen auf eine Taste ändert nichts und schreibt nichts.
 Die Protokollliste bleibt bedienbar.
 
@@ -8569,6 +8709,104 @@ ist, weil sie dort nicht hineinpassen — eine Page hat 32 Register, und eine
 Platine mit 40 Pads hat zwischen beiden mehr Pads als das. Bedient eine Platine diese Page nicht, bleiben Masse und Versorgung auf
 dem Bildschirm unmarkiert. Richte dich dann beim Anschließen nach der
 Beschriftung der Platine.
+
+### Einen Pin zwischen Protokollen verschieben
+
+![Die Frage-Karte über der Platine](img/de/outputs-take.png)
+
+Ein Tippen auf eine Taste, die ein anderes Protokoll hält, fragt, ob der Pin
+zum gewählten Protokoll wechselt. Jedes Protokoll nimmt von jedem anderen,
+auch PPM. Die Karte deckt das Feld der höchsten Platine ab, 600 x 240px bei
+Körper-x 212 bis 812, y 126 bis 366. Auf einer Platine, die niedriger als
+240px gezeichnet ist, kann eine Taste in diesem Feld stehen; für eine solche
+Taste rückt die Karte so, dass sie 6px darüber endet oder 6px darunter
+beginnt, damit Karte und Tasten die angetippte Taste nie berühren. Diese
+Taste behält einen Rand in Akzentfarbe, und ein zweites Tippen auf sie ist
+ein Druck neben die Karte. In der
+Rasteransicht nimmt die Karte die zwei Spalten fern der angetippten Zelle
+ein, 342 x 480px ab Körper-y 8: über den Spalten 2 und 3 für eine Zelle in
+Spalte 0 oder 1, sonst über den Spalten 0 und 1. Sie deckt die angetippte
+Zelle nie ab; deren Rand wird zur Akzentfarbe.
+
+| Zeile | Schrift | Beispiel |
+| --- | --- | --- |
+| der Pin und sein Halter | 16 x 28; 12 x 24, wo 16 x 28 breiter als die Karte ist | `GPIO 7: DSHOT600` |
+| die Frage | 10 x 20, umbrochen | `GPIO 7 AUS DSHOT600 ENTFERNEN UND SERVO PWM ZUWEISEN?` |
+| was der Halter behält, gedimmt | 10 x 20 | `DSHOT600 BEHÄLT 1 PIN.`, `SERVO PWM BEHÄLT 2 PINS.`, `SERVO PWM BEHÄLT KEINEN PIN.` |
+| die neue Rolle des Kanals, nur wenn sie wechselt | 10 x 20 | `CH4 WIRD ZUM SERVOKANAL: IN RUHE MITTE.`, `CH0 WIRD ZUM MOTORKANAL: IN RUHE AUS.` |
+| die Leitung, in Bernstein | 10 x 20 | `DIE LEITUNG AN PAD 10 BEKOMMT AB DEM NÄCHSTEN ARM SERVO PWM.`; der Carrier nennt seinen Ausgang, `PWM01`; eine Platine ohne Pad-Nummern den GPIO |
+| PIN VERSCHIEBEN, ABBRECHEN | 12 x 24 | 240 x 56px nebeneinander auf der Karte der Platine; volle Breite und übereinander, ABBRECHEN unten, auf der Karte des Rasters |
+
+Der Text endet 6px über den Tasten. Wo 10 x 20 darüber hinausläuft, gehen
+Rolle und Leitung auf 8 x 16, danach jede Zeile. Der schwierigste deutsche
+Fall, DSHOT600 BIDIR gibt GPIO 28 an SERVO PWM ab, zeichnet Rolle und
+Leitung auf der Karte der Platine in 8 x 16 (`test_pin_take`).
+
+![Der letzte Pin von SERVO PWM unter DSHOT600 BIDIR angetippt](img/de/outputs-take-last.png)
+
+PIN VERSCHIEBEN ist ein Tippen, kein Halten: das Verschieben schaltet
+nichts ein, und das ARM, das das neue Signal treibt, ist ein Halten. PIN
+VERSCHIEBEN prüft das Verschieben noch einmal an der Bindung zum Zeitpunkt
+des Tippens. Sind Pin, Halter, Protokoll und Platine dieselben und gilt das
+Verschieben noch, schreibt es die Bindung einmal, über denselben Weg wie
+ein Anhaken: der Pin verlässt seinen Halter und kommt zum gewählten
+Protokoll. Kanäle folgen den Pins, also bleibt jede Kanalnummer; nur
+Treiber und Rate des verschobenen Slots und die Rolle seines Kanals
+wechseln. Ein PPM-Pin, der wechselt, gibt 7 seiner 8 Kanäle frei. Den Pin
+zurückzunehmen stellt die Bindung Bit für Bit wieder her: das Verschieben
+zurück ist das Rückgängigmachen, eine Taste UNDO gibt es nicht. Jedes
+Schreiben einer Bindung setzt jeden PWM-Slot auf seine eigene Rate zurück,
+50Hz für ein Servo, auch dieses; das Verschieben zurück stellt keine auf
+SERVO gesetzte Framerate wieder her.
+
+ABBRECHEN, der Home-Tag oder ein Druck irgendwo neben der Karte schließt sie
+und schreibt nichts; der Druck ist damit verbraucht. Die Karte schließt
+auch ohne Schreiben, wenn ein Lesen die Bindung unbestätigt lässt (ein Lesen
+schlug fehl, die Verbindung brach ab), ein Zurücklesen einen Pin ändert,
+ein anderes Protokoll oder ein Eintrag PROG-PORT gewählt wird, die Platine
+wechselt, die Ansicht zwischen Platine und Raster wechselt oder der
+Bildschirm verlassen wird. Zwischen zwei Frames verlorene Touch-Ereignisse
+lassen einen Druck auf PIN VERSCHIEBEN fallen; die Karte bleibt offen. Ein
+zweiter Finger auf der Karte übernimmt den Druck, einer neben der Karte
+schließt sie. STOP im Band bleibt wirksam. In der Platinenansicht führt das
+Dial PIN VERSCHIEBEN und ABBRECHEN, solange die Karte offen ist, beginnend
+bei ABBRECHEN.
+
+Der IOmcu lehnt jede Slot-Änderung an einer ARMED-Bank ab und ein
+Schreiben der Bindung, solange die ESC-Draht-Sitzung die Versorgung hält:
+LETZTER SCHREIBVORGANG zeigt `ABGELEHNT`, und das Zurücklesen zeigt den
+Pin bei seinem Halter. Wer MOTOR & ESC oder SERVO für OUTPUTS verlässt,
+schaltet den Prüfstand auf SAFE.
+
+Ab dem nächsten ARM bekommt die Leitung am verschobenen Pin das neue
+Signal. Ein dort gelassener ESC bekommt beim ARM auf SERVO die
+1500us-Mitte von SERVO PWM; ein dort gelassenes Servo bekommt beim ARM auf
+MOTOR & ESC DShot-Frames oder den Idle-Puls von MOTOR PWM. Was ein ESC mit
+1500us beim ARM macht, ist nicht gemessen, ebenso wenig, was ein Servo mit
+DShot-Frames macht.
+
+Ein Tippen auf einen gehaltenen Pin, das nichts fragt, sagt unter der
+Zählung, warum, bis zur nächsten Wahl oder zum nächsten Tippen:
+
+| Zeile | Tippen |
+| --- | --- |
+| `GPIO 7: DSHOT600. WÄHLE ERST EIN PROTOKOLL` | ein gebundener Pin bei gewähltem AUS |
+| `GPIO 13: PROG-PORT 1. GIB IHN IM EINTRAG FREI` | der Pin eines Programmierports; `PROG-PORT` bei einem Prüfstand mit einem Port |
+| `GPIO 16: SENSORBUS, IN SENSORS` | ein Pin des Sensorbusses |
+| `GPIO 18: PD MINI, IN SUPPLY` | ein Pin des PD mini |
+| `GPIO 22: PHASENABGRIFF, IN SENSORS` | der Pin des Phasenabgriffs |
+| `BENÖTIGT 8 KANÄLE, 4 FREI` | PPM gewählt, während andere Pins gebunden bleiben |
+| `SERVO PWM BELEGT 8 PINS`, `ALLE 8 SLOTS BELEGT` | das gewählte Protokoll nimmt keinen Pin mehr |
+| `GPIO 16: GLEICHER PWM-KANAL WIE GPIO 0` | SERVO PWM oder MOTOR PWM auf einem Pin, dessen Compare-Register ein PWM-Pin nutzt |
+| `GPIO 28: TEILT PWM-SLICE MIT PROG-PORT GPIO 13` | SERVO PWM oder MOTOR PWM auf dem PWM-Slice eines Programmierports |
+| `PWM03 GPIO 5: GLEICHER PWM-SLICE WIE PWM02 GPIO 4` | die Regel für Slice 2 des Carriers |
+
+Ein Eintrag PROG-PORT fragt auf dem Pin eines Protokolls nichts; seine
+Taste bleibt grau mit ihrem Tag.
+
+![GPIO 16 des Sensorbusses unter SERVO PWM angetippt](img/de/outputs-take-why.png)
+
+![Die Karte neben dem Raster](img/de/outputs-grid-take.png)
 
 ### Der IOmcu hält sie, nicht das Panel
 
