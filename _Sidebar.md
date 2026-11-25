@@ -38,6 +38,7 @@ Reference
 - [The OpenYGE protocol](OpenYGE)
 - [ESC programming profiles](EscProfiles)
 - [ESC signal wire](EscWire)
+- [YGE ESC programming](YgeProgramming)
 - [Performance](Performance)
 - [Interface language](Language)
 
@@ -79,5 +80,6 @@ Referenz
 - [Das OpenYGE-Protokoll](OpenYGE-de)
 - [ESC-Programmierprofile](EscProfiles-de)
 - [ESC-Signalleitung](EscWire-de)
+- [YGE-ESC-Programmierung](YgeProgramming-de)
 - [Performance](Performance-de)
 - [Sprache der Oberfläche](Language-de)
