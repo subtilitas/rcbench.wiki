@@ -38,6 +38,7 @@ rcbench/
     mstime/               wrap-safe comparisons of a 32-bit millisecond counter (header only)
     vibe/                 balance measurement: index comparator · 1x, 2x and blade-pass demodulator · two-run and four-run solvers
     dial/                 the M5Stack Dial's faces: lists, values, readings and rings, link and bind; host-rendered
+    scanner/              QR scanner: line and answer framer · GM861 command frames, CRC, wanted zones and start sequencer; host suite only
   protocols/              one module per external interface: a pure C core, its RP2350 pin driver in rp2350/, a README.md
     dshot/                DShot frames · GCR decode · eRPM · PIO driver, plain and bidirectional
     ppm/                  PPM frame layout · PIO and DMA driver
@@ -56,6 +57,7 @@ rcbench/
     dialknob/             the M5Stack Dial's knob protocol: packets both ways, turn tracker, link state, face model; no pin driver
     rcnode/               the sensor nodes' BLE packets, control writes, advertising, 20ms windows; no pin driver
     bleota/               firmware update over BLE: service, control writes, notifications, chunks, the device side; no pin driver
+    supvan/               print protocol of Supvan T50-series label printers: frames, status, material record, print buffers, data frames, job machine, literal-only LZMA encoder; no pin driver; host suite only
   firmware/
     panel/                ESP-IDF project (ESP32-P4)
     iomcu/                pico-sdk project (RP2350)
@@ -104,7 +106,7 @@ in a pico-sdk build only. Includes are flat: `#include "gfx.h"`.
 | `sense` · `pdmini` · `phase_tap` · `kst` · `hitec` · `dshot` · `passthru` | yes | yes | yes |
 | `escwire` · `openyge` | yes | yes | yes |
 | `witmotion` | yes | | yes |
-| `hc05` · `dial` | | | yes |
+| `hc05` · `dial` · `supvan` · `scanner` | | | yes |
 | `bleuart` · `dialknob` · `vibe` · `rcnode` · `bleota` · `devupd` | yes | | yes |
 
 ## Toolchains
