@@ -41,6 +41,7 @@ Reference
 - [YGE ESC programming](YgeProgramming)
 - [Performance](Performance)
 - [Interface language](Language)
+- [Licences](Licenses)
 
 _Deutsch_
 
@@ -83,3 +84,4 @@ Referenz
 - [YGE-ESC-Programmierung](YgeProgramming-de)
 - [Performance](Performance-de)
 - [Sprache der Oberfläche](Language-de)
+- [Lizenzen](Licenses-de)
