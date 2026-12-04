@@ -61,7 +61,7 @@ rcbench/
     bleota/               firmware update over BLE: service, control writes, notifications, chunks, the device side; no pin driver
     supvan/               print protocol of Supvan T50-series label printers: frames, status, material record, print buffers, data frames, job machine, literal-only LZMA encoder; no pin driver; the panel and the host suite
     prnengine/            label printers from description files: the printer file reader, templates, image stream, job machine, the built-in files; no pin driver; panel and host suite
-    tps55285/             TPS55285 buck-boost converter registers: fields, reset values, write masks, scaling of each code · target register model: bus events in, register image and change flags out; no pin driver; host suite only
+    tps55285/             TPS55285 buck-boost converter registers: fields, reset values, write masks, scaling of each code · target register model: bus events in, register image and change flags out · I2C adapter from an I2C target block's events; pin driver on the RP2350's two I2C blocks (rpbb firmware); host suite
     printers/             label printer description files (.prn), data and no code: the T50M Pro and the format reference
   firmware/
     panel/                ESP-IDF project (ESP32-P4)
@@ -69,6 +69,7 @@ rcbench/
     dial/                 ESP-IDF project (ESP32-S3): the M5Stack Dial, and the Guition JC3636K518C with sdkconfig.k518 ([The M5Stack Dial](Dial.md))
     node/                 ESP-IDF project (ESP32-C6): the sensor nodes ([The sensor nodes](Nodes.md))
     devota/               ESP-IDF component: the update's device side on the Dial and the nodes
+    rpbb/                 pico-sdk project (RP2354B): the rpbb converter firmware; core/ is its control core, host-tested; include/rpbb_pins.h its GPIO map
   test/host/              the host suite, one binary per module or screen
   hardware/               board design record; no board exists
 ```
@@ -440,6 +441,10 @@ cmake --build firmware/iomcu/build-trace
 # (The bench console, BenchConsole.md); not with SENSE_TRACE
 cmake -S firmware/iomcu -B firmware/iomcu/build-console -DIOMCU_CONSOLE=ON
 cmake --build firmware/iomcu/build-console
+
+# rpbb converter firmware: rcbench-rpbb.uf2; console on UART0, 115200 baud
+cmake -S firmware/rpbb -B firmware/rpbb/build
+cmake --build firmware/rpbb/build
 ```
 
 The IOmcu build produces three UF2 (USB Flashing Format) files:
