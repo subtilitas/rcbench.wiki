@@ -14,7 +14,8 @@ Messwerte auch auf dem eigenen Bildschirm zeigt
 ([Der Anzeigeknoten](#der-anzeigeknoten)). Der runde Knoten und der
 C6-1.47-Knoten sind das Knoten-Image auf zwei Touch-Display-Boards von
 Waveshare: Jeder läuft in der Rolle POWER oder in der Rolle ANGLE
-([Der runde Knoten](#der-runde-knoten)).
+([Der runde Knoten](#der-runde-knoten)). Der Winkelknoten sendet die
+Winkel eines Ruders ([Der Winkelknoten am Panel](Nodes-angle-de)).
 
 Der Leistungsknoten dient der Messung, nicht als Schutzfunktion. Keine
 Grenze und keine Abschaltung des Prüfstands liest ihn, so wie keine den
@@ -924,8 +925,8 @@ des Knotens nennt (`devimg_pnode_image()`, Feld `board` von INFO,
 | --- | --- | --- | --- | --- |
 | 1, ESP32-C6-Zero | `rcbench-node-pwr-<Version>.bin` | 2 | ESP32-C6, 0x000D | LEISTUNGSKNOTEN-FIRMWARE |
 | 2, ES3C28P | `rcbench-node-display-<Version>.bin` | 4 | ESP32-S3, 0x0009 | ANZEIGEKNOTEN-FIRMWARE |
-| 3, runder Knoten 1.85 | `rcbench-node-ws185-<Version>.bin` | 6 | ESP32-S3, 0x0009 | LEISTUNGSKNOTEN-FIRMWARE |
-| 4, C6-1.47-Knoten | `rcbench-node-c6147-<Version>.bin` | 7 | ESP32-C6, 0x000D | LEISTUNGSKNOTEN-FIRMWARE |
+| 3, runder Knoten 1.85 | `rcbench-node-ws185-<Version>.bin` | 6 | ESP32-S3, 0x0009 | 1.85-KNOTEN-FIRMWARE |
+| 4, C6-1.47-Knoten | `rcbench-node-c6147-<Version>.bin` | 7 | ESP32-C6, 0x000D | C6-1.47-KNOTEN-FIRMWARE |
 | noch keins gelesen | `rcbench-node-pwr-<Version>.bin` | 2 | ESP32-C6, 0x000D | LEISTUNGSKNOTEN-FIRMWARE |
 | jedes andere | keins: `KEINE FIRMWARE`, ein Tippen zeigt `Dieses Release enthält keine Firmware für dieses Gerät.` | | | LEISTUNGSKNOTEN-FIRMWARE |
 

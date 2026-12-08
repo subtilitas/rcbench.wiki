@@ -13,6 +13,7 @@ board, powered from the pack, which also shows its readings on its own
 screen ([The display node](#the-display-node)). The round node and the
 C6-1.47 node are the node image on two Waveshare touch-display boards: each
 runs the power role or the angle role ([The round node](#the-round-node)).
+The angle node sends a control surface's angles ([The angle node on the panel](Nodes-angle)).
 
 The power node is a measurement, not a protection. No limit or trip of the
 bench reads it, as none reads the wired INA228. With INA228 SOURCE NODE a
@@ -868,8 +869,8 @@ The power node's row picks its image by the board the node's INFO names
 | --- | --- | --- | --- | --- |
 | 1, ESP32-C6-Zero | `rcbench-node-pwr-<version>.bin` | 2 | ESP32-C6, 0x000D | POWER NODE FIRMWARE |
 | 2, ES3C28P | `rcbench-node-display-<version>.bin` | 4 | ESP32-S3, 0x0009 | DISPLAY NODE FIRMWARE |
-| 3, 1.85 round node | `rcbench-node-ws185-<version>.bin` | 6 | ESP32-S3, 0x0009 | POWER NODE FIRMWARE |
-| 4, C6-1.47 node | `rcbench-node-c6147-<version>.bin` | 7 | ESP32-C6, 0x000D | POWER NODE FIRMWARE |
+| 3, 1.85 round node | `rcbench-node-ws185-<version>.bin` | 6 | ESP32-S3, 0x0009 | 1.85 NODE FIRMWARE |
+| 4, C6-1.47 node | `rcbench-node-c6147-<version>.bin` | 7 | ESP32-C6, 0x000D | C6-1.47 NODE FIRMWARE |
 | none read yet | `rcbench-node-pwr-<version>.bin` | 2 | ESP32-C6, 0x000D | POWER NODE FIRMWARE |
 | any other | none: `NO FIRMWARE`, a tap reads `This release has no firmware for this device.` | | | POWER NODE FIRMWARE |
 
