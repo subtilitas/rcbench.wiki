@@ -52,7 +52,7 @@ enthält den Hinweis des Projekts.
 | die Seite des Panels für die eigenen Einstellungen des Knotens, in der Host-Suite getestet | `shared/ui/node_cfg_link.c` |
 | Display und Touch des Anzeigeknotens | `firmware/nodecore/lcd/nc_lcd.c` und `ili9341.c` (über `firmware/node/main/node_lcd.c`), `firmware/node/main/node_disp.c` |
 | der Code, den die Knoten und das Dial teilen: Boards, Display, Touch, Zelle und Latch, Speicher, BLE-Basis, Rollenregeln | [Der Node-Kern](Nodes-core-de): `firmware/nodecore`, `shared/ncore` |
-| Gesichter, SETUP und Winkelrolle des runden Knotens und des C6-1.47-Knotens | [Die Gesichter des runden Knotens](Nodes-round-de), [Der C6-1.47-Knoten](Nodes-c6147-de) |
+| Gesichter, SETUP und Winkelrolle des runden Knotens und des C6-1.47-Knotens | [Die Bildschirme des runden Knotens](Nodes-round-de), [Der C6-1.47-Knoten](Nodes-c6147-de) |
 | die Konsole | `firmware/node/main/node_console.c` |
 | die Servo-Rolle: die UART-Verbindung zum Core2350B, die Pumpe, `srv` auf der Konsole | `firmware/node/main/node_srv_link.c`, `firmware/node/main/node_srv.c` |
 | die Sicherheitsentscheidungen und die Abfrage des Servoknotens, unter der Host-Testsuite | `firmware/node/main/node_srv_policy.c`, `firmware/node/main/node_srv_poll.c` |
@@ -639,12 +639,14 @@ abgelehnter Frame an ihrem 0x00.
 | PASS_STAT lesen, 29 Register | 500ms, Board 3 |
 | OUTPUTS, OUTPUTS_HI, CHAN_CFG und CHAN_CFG_HI lesen, je 32 Register | 1000ms |
 | PROG lesen, 28 Register | 1000ms |
+| POWER schreiben: RAIL oder PORT_WANT, auf Board 3 auch SUPPLY OUTPUT, vom Bildschirm | ein EIN nach 2s Halten, einmal gesendet; ein AUS beim Druck, vor jedem Lesen und wiederholt bis zur Antwort; danach POWER und SUPPLY neu gelesen |
 
 ### Der Bildschirm des Servoknotens
 
-Der 320x240-Bildschirm des ES3C28P zeigt Ausgänge, Ströme und Zustände
-des IOmcu, den der Knoten abfragt, 0 bis 9 aktive Ausgänge, und eine
-Kanalansicht je Ausgang: [Der Bildschirm des Servoknotens](Nodes-servo-de).
+Der Bildschirm des ES3C28P ([Der Bildschirm des Servoknotens](Nodes-servo-de))
+zeigt die Ausgänge des IOmcu und schaltet die Schiene und die Ports über
+POWER: ein EIN nach 2s Halten unter den Bedingungen, die ein ARM braucht,
+ein AUS beim Druck.
 
 ### Sicherheit am Servoknoten
 
@@ -683,6 +685,7 @@ die Flanken setzen wieder ein, der Knoten wartet 100ms, liest dann alle
 50ms STATUS, bis der Heartbeat-Fehler gelöscht ist, und schreibt CLEAR
 (0x5AFE) und danach ARM. Eine Leitung, der 300ms nach dem ARM noch nicht
 vertraut wird, beendet das Schalten: SAFE.
+
 
 
 Der Knoten sendet sein Advertising als `rcbench-pwr-XXXX` oder `rcbench-bal-XXXX`, die letzten zwei
@@ -724,7 +727,7 @@ Rolle ANGLE, gewählt im eigenen SETUP des Knotens oder mit `role pwr` und
 
 | Knoten | Chip | Release-Dateien | Seite |
 | --- | --- | --- | --- |
-| runder Knoten (ESP32-S3-Touch-LCD-1.85) | ESP32-S3, 16MB Flash | `rcbench-node-ws185-merged-<version>.bin` für USB, `rcbench-node-ws185-<version>.bin` für das Update über Bluetooth LE | [Die Gesichter des runden Knotens](Nodes-round-de) |
+| runder Knoten (ESP32-S3-Touch-LCD-1.85) | ESP32-S3, 16MB Flash | `rcbench-node-ws185-merged-<version>.bin` für USB, `rcbench-node-ws185-<version>.bin` für das Update über Bluetooth LE | [Die Bildschirme des runden Knotens](Nodes-round-de) |
 | C6-1.47-Knoten | ESP32-C6, 8MB Flash | `rcbench-node-c6147-merged-<version>.bin`, `rcbench-node-c6147-<version>.bin` | [Der C6-1.47-Knoten](Nodes-c6147-de) |
 
 Jede Datei hat eine `.sig`-Datei. Die Zeile LEISTUNGSKNOTEN von UPDATES
