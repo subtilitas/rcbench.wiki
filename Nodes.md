@@ -656,8 +656,8 @@ the edges resume, the node waits 100ms, then reads STATUS every 50ms until
 the heartbeat fault reads clear, and writes CLEAR (0x5AFE) and then ARM.
 A line not trusted 300ms after the ARM gives the switch up: SAFE.
 
-The panel's writes and the node's state frame are in
-[The panel's link](Nodes-servo#the-panels-link).
+Its link to the panel: [The panel's link](Nodes-servo#the-panels-link),
+[The panel and the servo node](Nodes-servo#the-panel-and-the-servo-node).
 
 
 The node advertises as `rcbench-pwr-XXXX` or `rcbench-bal-XXXX`, the last two bytes of its address
@@ -670,9 +670,9 @@ its own.
 
 | Characteristic | Properties | Content |
 | --- | --- | --- |
-| STREAM | NOTIFY | power: windows every 20ms, accumulators and run extremes every 500ms; balance: a report every 250ms; angle: a frame every 20ms; servo: its state every 100ms; every role: the STATUS packet every 1000ms |
+| STREAM | NOTIFY | power: windows every 20ms, accumulators and run extremes every 500ms; balance: a report every 250ms; angle: a frame every 20ms; servo: its state every 100ms, and the rail packet beside it after SRV_PWREP; every role: the STATUS packet every 1000ms |
 | STATUS | READ, NOTIFY | battery, flags, firmware version, counters, every 1000ms |
-| CONTROL | WRITE, WRITE WITHOUT RESPONSE | RUN with a tag of 1 to 255, SLEEP, OFF; LANG (0 English, 1 German) and SHUNT (50 to 10,000µΩ) on the power node; BLADES (1 to 12) and RPM on the balance node; SRV_KA, SRV_STOP, SRV_ARM, SRV_SAFE and LANG on the servo node |
+| CONTROL | WRITE, WRITE WITHOUT RESPONSE | RUN with a tag of 1 to 255, SLEEP, OFF; LANG (0 English, 1 German) and SHUNT (50 to 10,000µΩ) on the power node; BLADES (1 to 12) and RPM on the balance node; SRV_KA, SRV_STOP, SRV_ARM, SRV_SAFE, SRV_PWREP, SRV_POWER and LANG on the servo node |
 | INFO | READ | protocol, role, board, address; the INA228's address found (0 none), ADCRANGE and shunt (0 on the balance node) |
 
 A write the role does not take, or of another length, is refused with ATT
@@ -1141,8 +1141,8 @@ I (5123) node: srv iomcu up, panel LINKED, SAFE, beat on, faults 0x0000, answere
   node's SETUP at its next link
   ([Nodes-setup](Nodes-setup#current-limitations)).
 
-- No panel links a servo node yet: its KEEPALIVE comes from `srv ka`. It
-  takes no THROTTLE over Bluetooth LE and does not update the Core2350B.
+- The servo node takes no THROTTLE over Bluetooth LE and does not update
+  the Core2350B.
 
 - The panel connects to the power node and to the balance node (SETUP >
   WIRELESS, [Balancing](Balance#measuring-with-the-balance-node)).

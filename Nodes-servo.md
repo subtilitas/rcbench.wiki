@@ -163,8 +163,9 @@ is followed by RAIL 0. A PD mini the panel switched on stays on for the
 screen's RAIL OFF; the all-off writes of a STOP or a loss switch it off
 whatever switched it on. When RAIL reads 0 while the PD mini the screen
 switched on is on and no RAIL ON is under way (a trip, a clear by the
-IOmcu), the node writes SUPPLY OUTPUT 0 by itself. A second hold while a
-RAIL ON is under way does nothing.
+IOmcu), the node writes SUPPLY OUTPUT 0 by itself. An ON while another ON
+is under way, the screen's or a central's, is not sent: it ends refused,
+`REFUSED: ON UNDER WAY`, and the first goes on.
 
 Every ON write goes out once and is not repeated. An ON is refused on the
 node while the panel is not LINKED (STANDALONE, PANEL LOST, no KEEPALIVE
@@ -189,6 +190,7 @@ shows the refusal. A refusal replaces the band's title for 3s:
 | all-off writes or the screen's OFF owed | `REFUSED: OUTPUTS GOING OFF` |
 | board 3: SUPPLY not enabled or the PD mini silent | `REFUSED: NO PD MINI` |
 | board 3: SET_MV or SET_MA 0 | `REFUSED: PD MINI NOT SET` |
+| another ON under way | `REFUSED: ON UNDER WAY` |
 | board 3: SUPPLY NOT_ARMED with the heartbeat running | `REFUSED: PD MINI NOT SAVED` |
 | board 3: SUPPLY BAD_VALUE (a programming port holds it, the page off) | `REFUSED: PD MINI REFUSED ON` |
 | board 3: the wait ran out | `REFUSED: PD MINI NOT AT <V>` |
@@ -247,10 +249,13 @@ shows.
 ## The panel's link
 
 The panel reaches the servo node through the node service of
-`protocols/rcnode` ([rcnode](https://github.com/subtilitas/rcbench/blob/main/protocols/rcnode/README.md)). Four control
+`protocols/rcnode` ([rcnode](https://github.com/subtilitas/rcbench/blob/main/protocols/rcnode/README.md)). Six control
 writes are the servo role's; the GATT (generic attribute profile) callback
 hands them to the `srv` task at once, beside the node task's queue, so a
-STOP never waits behind another write (`node_srv_frame.c`).
+STOP never waits behind another write (`node_srv_frame.c`). The panel
+writes the first four; SRV_PWREP and SRV_POWER are for a central that
+switches the rail itself, such as the Android app
+([A central's rail switches](#a-centrals-rail-switches)).
 
 | Write | Bytes | Node does |
 | --- | --- | --- |
@@ -259,6 +264,8 @@ STOP never waits behind another write (`node_srv_frame.c`).
 | SRV_STOP (0x14) | 1 | STOP, latched |
 | SRV_ARM (0x15) | 3 | opens the ARM card with the 16-bit value; only the card's 2s hold on the node arms ([The ARM card](#the-arm-card)) |
 | SRV_SAFE (0x16) | 1 | ARM 0 written at once, no latch; closes the ARM card |
+| SRV_PWREP (0x17) | 1 | `RCNODE_T_SRV_PW` on STREAM beside every frame until the link ends |
+| SRV_POWER (0x18) | 4 | byte 1: 1 ON, 0 OFF; bytes 2 and 3: 0x8000 the rail or one port's bit (0x0001 S1 to 0x0100 S9). An OFF as the screen's OFF; an ON judged as the screen's ON |
 | LANG (0x06) | 2 | the screen's language, through the node task |
 
 The node takes no other write: ATT error 0x13.
@@ -281,6 +288,41 @@ The IOmcu's fields read 0 until IDENTITY is taken. A frame the queue drops
 drops its events with it; the state fields of the next frame stand for
 them. The ATT MTU (maximum transmission unit) has to be 29 or more; the
 node asks for 247.
+
+### A central's rail switches
+
+SRV_POWER switches the rail and the ports as the screen's buttons do
+([The rail](#the-rail)): an OFF on the write, owed at once and repeated
+until the IOmcu answers it; an ON once, judged by the screen's rules. A
+central sends an ON only after a 2s hold on its own screen; the node
+refuses it on a link without an ARM held on the node's card, without a
+KEEPALIVE in the last 300ms, with a STOP latched, without the IOmcu, or
+while the all-off writes are owed. The end of a central's ON shows on the
+node's band as the screen's does (`REFUSED: NO PANEL` and the others).
+SRV_POWER arms nothing: on board 4 RAIL 1 needs the heartbeat, which runs
+only on an accepted link. A central's ON needs an ARM held on the node's
+card on that central's own link. The console's `srv ka on` accepts the
+link for the heartbeat and the screen, never for a central's ON, while it
+stands and after it ends; the card's acceptance ends with the central's
+link (`REFUSED: NO PANEL`).
+
+After SRV_PWREP the node sends `RCNODE_T_SRV_PW`, 24 bytes, beside each
+frame, every 100ms, until the link ends. The STREAM's seq counts both
+packets.
+
+| Field | Content |
+| --- | --- |
+| seq_end | counts the ONs that ended and the OFFs refused, the screen's and a central's alike; wraps at 256 |
+| result, why, nack, what | the last of them: TAKEN 0, REFUSED 1 (why), NACK 2 (the IOmcu's NACK code), NO ANSWER 3, TIMEOUT 4, SUPPLY OFF 5, PORTS OFF 6, ALL OFF 7; why NO PANEL 1, STOP 2, NO IOMCU 3, OFF OWED 4, NO PD MINI 5, PD MINI NOT SET 6, ON UNDER WAY 7; what 0x8000 the rail or a port's bit, 0x4000 added when board 3's PD mini step ended it |
+| want, bec | POWER PORT_WANT and BEC, bit k port k |
+| set_mv | board 4 from protocol 4.44: POWER RAIL_MV; board 3: SUPPLY SET_MV; 0 unread |
+| state, reason, check | board 4 from protocol 4.44: POWER STATE (0 to 10), REASON and CHECK; board 3 and board 4 before 4.44 (no registers 6 to 12): state 0xFF, reason and check 0 |
+| ka_gap_ms | the longest time between two KEEPALIVEs in the last full second, 0 without two, 65535 at most |
+
+The IOmcu's fields read 0, and state 0xFF, until IDENTITY is taken. The
+packet does not say who asked for the ON that ended: a central tells its
+own end by `what` and by seq_end moving on after its write. The ATT MTU
+has to be 27 or more.
 
 ### The ARM card
 
@@ -313,6 +355,76 @@ the console's `srv ka on` stands. Until then its KEEPALIVEs make the
 node LINKED, but the heartbeat stays low and the screen refuses every ON.
 A disconnect ends the acceptance. [SECURITY.md](https://github.com/subtilitas/rcbench/blob/main/SECURITY.md) states what
 an unknown central in range can and cannot do.
+
+## The panel and the servo node
+
+The panel's client (`shared/ui/srv_node.c`, `firmware/panel/main/panel_srv.c`)
+runs in the `blec` task as owner 7 of the Bluetooth LE hub, every 5ms. SETUP
+> WIRELESS > SERVO NODE binds and shows the node
+([WIRELESS: the servo node](Screens#wireless-the-servo-node)). INFO has
+to name protocol 1, the servo role (3) and the ES3C28P (board 2); before
+that the panel sends no write and takes no frame.
+
+| What | When | Timing |
+| --- | --- | --- |
+| SRV_KA, flags 0 | the control task passed within the last 100ms and no STOP is latched | every 50ms |
+| SRV_KA with `RCNODE_KA_STOP` | the control task passed within 100ms and the panel's STOP is latched or touch is dead | every 50ms |
+| no SRV_KA | the control task has not passed for 100ms, the panel restarts, Servo node OFF, the link down | the node latches PANEL LOST 300ms after the last KEEPALIVE |
+| SRV_STOP | each new stop of the panel (`arming_stop_count()`) and each error it acts on | the first write to go; it waits only for a write in flight, and goes again when that write fails |
+| SRV_ARM, value `LINK_ARM_ALL` (0x0001) | ARM NODE's 2s hold, with a frame of the last 500ms, the control task passing and no STOP latched or owed; it opens the node's ARM card | after STOP, SAFE and the KEEPALIVE due |
+| SRV_SAFE | SAFE NODE's tap | after a STOP owed, before the KEEPALIVE |
+| LANG | once a link after INFO, and on each change of the panel's language | last |
+
+Each write goes with response, one at a time. At the panel's connection
+interval of 30 to 50ms a write takes one to two intervals, so a STOP
+reaches the node within about 100ms of the press behind a KEEPALIVE in
+flight; this is not measured on hardware. A write that takes 50ms or more
+makes a KEEPALIVE due again at each completion; an ARM or LANG owed then
+goes first while the last KEEPALIVE is younger than 150ms and carried the
+STOP flag the panel wants, so with writes of 60 or 100ms both go
+within 300ms and KEEPALIVEs reach the node less than 300ms apart. Whatever stops the writes, the
+node's own 300ms limit on the KEEPALIVE's age ends the heartbeat and
+writes the all-off writes ([Safety on the servo node](Nodes#safety-on-the-servo-node)).
+A node that showed an output live (ARMED or a switch to it, RAIL 1 or the
+screen's RAIL ON under way, a port on) and whose link ends or whose frames
+stop for 500ms is an error of the panel: SAFE and every output off, as
+every error. It latches the panel's STOP as well, whatever the local bench
+drives (`error_sites_remote()`): a SRV_STOP goes, and every KEEPALIVE
+carries the STOP flag until the STOP is reset, so a node whose frames
+stopped while its writes still arrive switches its outputs off.
+
+The control task hands the client its state every pass
+(`srv_faults_follow()` in `panel_supply.c`): the pass's time, the STOP
+latch or a dead touch, and the stops and errors counted.
+
+ARM NODE arms nothing by itself: the node opens its ARM card
+([The ARM card](#the-arm-card)), and the page reads `CONFIRM ON NODE`
+while the node's frame reads `ARM ASK`. The band reads
+`CONFIRM ON THE SERVO NODE: HOLD 2s ON ITS SCREEN WITHIN 10s` when the
+card opens and `ARM NOT CONFIRMED ON THE SERVO NODE: IT STAYS SAFE` when
+it closes without its hold. The node takes the panel's link only with an
+ARM held on its card: until then NODE LINK reads `LINKED, ARM FIRST` and
+the heartbeat stays low. The node's STOP and PANEL LOST latches end only
+with such an ARM as well, so after any stop the node's heartbeat edges
+again only after ARM NODE's hold and the hold on the node; SAFE NODE then
+leaves it linked, beating and SAFE. ARM ASK is SAFE: a node lost while its
+card waits is no error of the panel.
+
+## One central at a time
+
+The node keeps one Bluetooth LE link: the node core's peripheral holds one
+connection, and the node does not advertise while it stands. A panel and a
+phone are never linked at once. The one that connects first holds the
+node; the other's connect goes unanswered until that link ends. The node
+latches PANEL LOST when a link ends, so the next central starts on a SAFE
+node with every output off, and only an ARM held on the node's card ends
+the latch. Every central is judged by the same rules: its KEEPALIVE, its
+STOP, its ARM through the card, its ONs after the card.
+
+Current limitation: a second central cannot watch or stop the node while
+the first is linked. Its STOP reaches the node only on its own link. The
+node's screen keeps `RAIL OFF` and `PORT OFF`, which act on the press
+whatever central is linked.
 
 ## The pages it reads
 
