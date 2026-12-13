@@ -170,7 +170,9 @@ upright, so these names hold in every ORIENTATION. The console's
 `left edge up (+Y up)`.
 
 The calibration plate `c6lcd147_cal_plate`
-(`hardware/mechanical/models/casing/`) holds the node, case and clip, in
+([STEP](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/c6lcd147_cal_plate.step),
+[STL](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/c6lcd147_cal_plate.stl),
+[The calibration plates](Nodes-angle#the-calibration-plates)) holds the node, case and clip, in
 the 6 positions in this board's order, RIGHT EDGE UP before LEFT EDGE
 UP, each recess engraved with its step's number and name.
 

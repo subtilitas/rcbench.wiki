@@ -70,6 +70,27 @@ in [protocols/rcnode](https://github.com/subtilitas/rcbench/blob/main/protocols/
 
 Das Panel nutzt diese Operationen noch nicht.
 
+## Die Kalibrierplatten
+
+Eine gedruckte Platte hält Modul, Gehäuse und Klammer in jeder der 6
+Lagen von KALIBRIEREN ([KALIBRIEREN](Nodes-round-de#kalibrieren)). Sie
+liegt mit der Unterseite auf dem Tisch. Jede Mulde nimmt das ganze Modul
+in der einen Lage auf, die ihr Schritt verlangt, den Boden parallel zur
+Unterseite, mit Nummer und Name des Schritts graviert, wie der
+Bildschirm des Moduls sie zeigt. Eine Griffmulde an jedem Ende hebt das
+Modul heraus. Beide werden mit der Unterseite nach unten in PETG
+(Polyethylenterephthalat-Glykol) gedruckt, ohne Stützen.
+
+| Platte | Modul | Größe (mm) | Dateien |
+|---|---|---|---|
+| `lcd185_cal_plate` | das 1.85 in `lcd185_case` mit seiner Klammer | 172,8 x 180,2 x 20,0 | [STEP](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/lcd185_cal_plate.step), [STL](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/lcd185_cal_plate.stl) |
+| `c6lcd147_cal_plate` | das C6-1.47 in `c6lcd147_case` mit seiner Klammer; RECHTE KANTE OBEN vor LINKE KANTE OBEN, wie sein Bildschirm liest | 153,6 x 145,3 x 20,0 | [STEP](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/c6lcd147_cal_plate.step), [STL](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/c6lcd147_cal_plate.stl) |
+
+| | |
+|---|---|
+| ![lcd185_cal_plate](https://github.com/subtilitas/rcbench/raw/main/hardware/mechanical/renders/casing/lcd185_cal_plate_top.png) | ![lcd185_cal_plate mit dem Modul](https://github.com/subtilitas/rcbench/raw/main/hardware/mechanical/renders/casing/lcd185_cal_plate_node.png) |
+| ![c6lcd147_cal_plate](https://github.com/subtilitas/rcbench/raw/main/hardware/mechanical/renders/casing/c6lcd147_cal_plate_top.png) | ![c6lcd147_cal_plate mit dem Modul](https://github.com/subtilitas/rcbench/raw/main/hardware/mechanical/renders/casing/c6lcd147_cal_plate_node.png) |
+
 ## Das Aufwärmen
 
 Das Modul nimmt seinen Winkel allein aus dem Beschleunigungssensor, und
