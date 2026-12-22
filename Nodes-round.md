@@ -305,7 +305,7 @@ DONE, or `REFUSED` and `CALIBRATE AGAIN` with AGAIN and DONE.
 A printed plate holds the node, case and clip, in each of the 6
 positions: `lcd185_cal_plate` ([STEP](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/lcd185_cal_plate.step),
 [STL](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/lcd185_cal_plate.stl),
-[The calibration plates](Nodes-angle#the-calibration-plates)),
+[The calibration plate](Nodes-angle#the-calibration-plate)),
 6 recesses numbered in the steps' order and engraved with the steps'
 names. The node lies in its recess for the 2s and is lifted out to tap
 NEXT, except in recess 1, where the glass stands over the plate.

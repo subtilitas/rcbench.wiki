@@ -334,7 +334,7 @@ ERNEUT und FERTIG.
 Eine gedruckte Platte hält Modul, Gehäuse und Klammer in jeder der 6
 Lagen: `lcd185_cal_plate` ([STEP](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/lcd185_cal_plate.step),
 [STL](https://github.com/subtilitas/rcbench/blob/main/hardware/mechanical/models/casing/lcd185_cal_plate.stl),
-[Die Kalibrierplatten](Nodes-angle-de#die-kalibrierplatten)),
+[Die Kalibrierplatte](Nodes-angle-de#die-kalibrierplatte)),
 6 Mulden, in der Reihenfolge der Schritte nummeriert und mit den Namen der
 Schritte graviert. Das Modul liegt die 2s in seiner Mulde und wird zum
 Tippen auf WEITER herausgehoben, außer in Mulde 1, wo das Glas über der
