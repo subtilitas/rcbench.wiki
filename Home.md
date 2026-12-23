@@ -58,6 +58,7 @@ something does not work: [Problems and solutions](Problems).
 | Drive the 9 ports of the servo node from the panel | [The servo node in the bench's screens](RemoteServo) |
 | Operate the servo node at its own screen | [The servo node's screen](Nodes-servo) |
 | Operate the round node | [The round node's screens](Nodes-round) |
+| Build and operate the 1.69 node | [The 1.69 node](Nodes-ws169) |
 | Set up a node at its own screen | [The nodes' own settings](Nodes-setup) |
 | Read the status LED of a node on the ESP32-C6-Zero | [The C6-Zero node's status LED](Nodes-led) |
 | Add a label printer with a description file | [Label printer files](Printers) |
