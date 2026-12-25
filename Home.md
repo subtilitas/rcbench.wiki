@@ -43,7 +43,7 @@ something does not work: [Problems and solutions](Problems).
 | Use STOP and clear the latched stop | [STOP as an emergency stop](Stop) |
 | Look up every detail of a screen | [Screens](Screens) |
 | Test a servo, measure its installed limit, or synchronise two servos | [Servo procedures](Servo) |
-| Keep a plane's servos with their ids, ports and angles on the card | [Planes](Planes) |
+| Set every servo of a plane, one after the other, and see left against right | [Planes](Planes) |
 | Read, back up and change the settings of a KST or Chaservo servo | [Servo programmer for KST and Chaservo servos](ServoProgrammer) |
 | Read, back up and change the settings of a Hitec servo | [Servo programmer for Hitec servos](HitecProgrammer) |
 | Move a Hitec servo while its settings are open | [MOVE SERVO on the Hitec programmer](HitecMove) |

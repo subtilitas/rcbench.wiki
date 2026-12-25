@@ -44,7 +44,7 @@ Drei Wege führen weiter: [Aufbauen](#aufbauen), [Benutzen](#benutzen) und
 | Mit STOP stoppen und STOP lösen | [STOP als Not-Aus](Stop-de) |
 | Jede Einzelheit einer Seite nachschlagen | [Bildschirme](Screens-de) |
 | Ein Servo testen, seine mechanische Endlage im eingebauten Zustand messen oder zwei Servos abgleichen | [Servoverfahren](Servo-de) |
-| Die Servos eines Modells mit ID, Port und Ausschlägen auf der Karte ablegen | [Modelle](Planes-de) |
+| Alle Servos eines Modells nacheinander einstellen und die Seiten vergleichen | [Modelle](Planes-de) |
 | Die Einstellungen eines KST- oder Chaservo-Servos auslesen, sichern und ändern | [Servoprogrammierung für KST- und Chaservo-Servos](ServoProgrammer-de) |
 | Die Einstellungen eines Hitec-Servos auslesen, sichern und ändern | [Servoprogrammierung für Hitec-Servos](HitecProgrammer-de) |
 | Ein Hitec-Servo bewegen, während seine Einstellungen offen sind | [SERVO BEWEGEN in der Hitec-Programmierung](HitecMove-de) |
