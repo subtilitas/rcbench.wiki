@@ -57,8 +57,8 @@ Drei Wege führen weiter: [Aufbauen](#aufbauen), [Benutzen](#benutzen) und
 | Einen Winkel mit einer Bluetooth-IMU (Inertial Measurement Unit) messen | [Die Bluetooth-IMU](IMU-de) |
 | Werte mit dem kabellosen Drehknopf verstellen | [Das M5Stack Dial](Dial-de) |
 | Den Winkel eines Ruders messen | [Das Winkelmodul am Panel](Nodes-angle-de) |
-| Die 9 Ports des Servomoduls vom Panel aus ansteuern | [Das Servomodul in den Bildschirmen des Prüfstands](RemoteServo-de) |
-| Das Servomodul an seinem eigenen Bildschirm bedienen | [Der Bildschirm des Servomoduls](Nodes-servo-de) |
+| Die 9 Ports des Servo Moduls vom Panel aus ansteuern | [Das Servo Modul in den Bildschirmen des Prüfstands](RemoteServo-de) |
+| Das Servo Modul an seinem eigenen Bildschirm bedienen | [Der Bildschirm des Servo Moduls](Nodes-servo-de) |
 | Das runde Modul bedienen | [Die Bildschirme des runden Moduls](Nodes-round-de) |
 | Das 1.69-Modul bauen und bedienen | [Das 1.69-Modul](Nodes-ws169-de) |
 | Ein Modul an seinem eigenen Bildschirm einstellen | [Die eigenen Einstellungen der Module](Nodes-setup-de) |
