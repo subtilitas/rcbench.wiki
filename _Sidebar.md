@@ -5,6 +5,7 @@ _English_
 Build
 
 - [Bench configurator](https://subtilitas.github.io/rcbench/)
+- [Parts on Amazon.de (ad)](AmazonParts)
 - [Quick start](FirstRun#quick-start-from-the-release-assets)
 - [Web flasher](https://subtilitas.github.io/rcbench/flash/)
 - [First run on hardware](FirstRun)
@@ -74,6 +75,7 @@ _Deutsch_
 Aufbauen
 
 - [Bench configurator](https://subtilitas.github.io/rcbench/)
+- [Teile bei Amazon.de (Anzeige)](AmazonParts-de)
 - [Schnellstart](FirstRun-de#schnellstart-aus-den-release-assets)
 - [Web-Flasher](https://subtilitas.github.io/rcbench/flash/)
 - [Erster Lauf auf der Hardware](FirstRun-de)
